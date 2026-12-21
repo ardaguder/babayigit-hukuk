@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-import json, sys
+import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from data import *
 
 ROOT = Path(__file__).resolve().parent.parent
+BASE = "/babayigit-hukuk"  # github.io proje adresi önizlemesi; alan adına geçince "" yap ve yeniden derle
 urls = []
 esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "</script>"
@@ -48,6 +49,7 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <div class="f-bottom"><span>© 2026 {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="tel:{TEL_INTL}">{TEL_SVG}{TEL}</a></div></div></div></footer>
 <div class="fab"><a aria-label="WhatsApp ile yazın" class="fab-wa" href="https://wa.me/{WA}" rel="noopener" target="_blank" title="WhatsApp">{WA_SVG}</a><a aria-label="Hemen arayın" class="fab-tel" href="tel:{TEL_INTL}" title="Ara">{TEL_SVG.replace('width="18"','width="26"').replace('height="18"','height="26"')}</a></div>{script}
 </body></html>'''
+    html = re.sub(r'(href|src)="/(?!/)', rf'\1="{BASE}/', html) if BASE else html
     out = ROOT / "404.html" if path == "/404.html" else ROOT / path.lstrip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
 
@@ -135,6 +137,6 @@ page("/404.html", "Sayfa bulunamadı | " + NAME, "Aradığınız sayfa bulunamad
 pr = lambda u: "1.0" if u == "/" else ("0.8" if u.count("/") <= 2 else "0.7")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{pr(u)}</priority></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-(ROOT / "CNAME").write_text("babayigithukuk.com.tr\n"); (ROOT / ".nojekyll").write_text("")
+(ROOT / "CNAME").write_text("babayigithukuk.com.tr\n") if not BASE else None; (ROOT / ".nojekyll").write_text("")
 (ROOT / "assets" / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#111b2e"/><text x="20" y="29" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#b38b4a">B</text></svg>')
 print(len(urls), "indexed pages")

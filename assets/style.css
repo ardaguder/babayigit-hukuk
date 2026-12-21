@@ -19,7 +19,7 @@ nav{display:flex;gap:1.6rem;flex-wrap:wrap}
 nav a{text-decoration:none;font-size:.95rem;color:var(--on-navy-muted);padding:.2rem 0;border-bottom:1px solid transparent}
 nav a:hover{color:var(--on-navy);border-color:var(--gold)}
 nav a[aria-current="page"]{color:var(--gold-soft);border-color:var(--gold)}
-.hero{background:var(--navy) url(/assets/hero.jpg) right center/cover no-repeat;color:var(--on-navy)}
+.hero{background:var(--navy) url(hero.jpg) right center/cover no-repeat;color:var(--on-navy)}
 .hero .wrap{display:block}
 .hero .txt{max-width:600px;min-height:560px;padding:5rem 0;display:flex;flex-direction:column;justify-content:center;gap:1.5rem}
 .hero h1{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.15;max-width:15ch}
@@ -99,7 +99,7 @@ footer{background:var(--navy);color:var(--on-navy-muted);font-size:.95rem}
 .fab{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.8rem;z-index:50}
 .fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s}.fab a:hover{transform:scale(1.08)}
 .fab-wa{background:#25d366}.fab-tel{background:#fff;color:#1a4fd6}
-@media (max-width:860px){.hero{background-image:linear-gradient(rgba(17,27,46,.82),rgba(17,27,46,.82)),url(/assets/hero.jpg)}.hero .txt{min-height:0;padding:3.5rem 0}.areas li a,.about,.contact,.steps{grid-template-columns:1fr}.about,.contact{gap:2.5rem}section{padding:3.5rem 0}.ill{max-width:280px}}
+@media (max-width:860px){.hero{background-image:linear-gradient(rgba(17,27,46,.82),rgba(17,27,46,.82)),url(hero.jpg)}.hero .txt{min-height:0;padding:3.5rem 0}.areas li a,.about,.contact,.steps{grid-template-columns:1fr}.about,.contact{gap:2.5rem}section{padding:3.5rem 0}.ill{max-width:280px}}
 @media (max-width:560px){.bt b{font-size:1.2rem}.bt small{font-size:.58rem}.brand.lg b{font-size:1.6rem}.brand.lg small{font-size:.66rem}.f-cols{gap:3rem}.fab a{width:52px;height:52px}.team2{gap:1rem}.mono.xl{font-size:2.4rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .art>.cimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 2rem;border:1px solid var(--line)}
