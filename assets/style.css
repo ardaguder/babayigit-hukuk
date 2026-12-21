@@ -12,7 +12,7 @@ header.top{background:var(--navy);color:var(--on-navy)}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:1rem 0;gap:1rem 2rem}
 .brand{display:flex;align-items:center;gap:.9rem;text-decoration:none;line-height:1}
 .brand .emb{display:block;flex:none}
-.bt b{display:block;font:400 1.5rem/1 "Marcellus","Trajan Pro",Georgia,serif;letter-spacing:.07em;color:var(--gold)}
+.bt b{display:block;font:400 1.5rem/1 "Marcellus","Trajan Pro",Georgia,serif;letter-spacing:.07em;color:#af9765}
 .bt small{display:block;margin-top:.45rem;font:400 .66rem/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.22em;color:var(--on-navy)}
 .brand.lg{margin-bottom:.9rem;gap:1.2rem}.brand.lg b{font-size:2rem}.brand.lg small{font-size:.78rem}
 nav{display:flex;gap:1.6rem;flex-wrap:wrap}
