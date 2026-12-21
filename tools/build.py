@@ -88,7 +88,7 @@ page("/hakkimizda/", "Hakkımızda | " + NAME, "Babayiğit Hukuk ve Danışmanl�
 # Çalışma alanları
 page("/calisma-alanlari/", "Çalışma Alanları: Ceza, Aile, İş, Gayrimenkul, Ticaret, Sigorta | " + NAME, "Ceza hukuku, aile hukuku, iş hukuku, gayrimenkul ve miras hukuku, ticaret ve sözleşmeler ile sigorta hukuku alanlarında Kartal’da hukuki danışmanlık ve dava takibi.",
  phead("Çalışma alanları", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.") +
- '<section><div class="wrap"><ul class="areas">' + "".join(f'<li><a href="/calisma-alanlari/{s}/">{ico(i, "ill", n + " illüstrasyonu")}<div><h3>{n}</h3><p>{esc(k)}</p><span class="go">Detaylar →</span></div></a></li>' for s, n, i, k, *_ in AREAS) + "</ul></div></section>",
+ '<section><div class="wrap"><div class="cards c3">' + "".join(f'<a class="card" href="/calisma-alanlari/{s}/">{ico(i, "cimg", n + " illüstrasyonu")}<div class="cb"><h3>{n}</h3><p>{esc(k)}</p><span class="go">Detaylar →</span></div></a>' for s, n, i, k, *_ in AREAS) + "</div></div></section>",
  active="calisma", trail=[("Anasayfa", "/"), ("Çalışma alanları", "/calisma-alanlari/")])
 for s, n, i, k, t, desc, blocks in AREAS:
     p = f"/calisma-alanlari/{s}/"

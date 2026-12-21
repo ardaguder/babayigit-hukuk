@@ -104,3 +104,8 @@ footer{background:var(--navy);color:var(--on-navy-muted);font-size:.95rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .art>.cimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 2rem;border:1px solid var(--line)}
 .card img.cimg{aspect-ratio:16/9;object-fit:cover}
+.cards.c3{grid-template-columns:repeat(3,1fr);gap:2rem}
+.c3 .card h3{font-size:1.35rem}.c3 .card p{font-size:1.02rem;margin-bottom:1rem}.c3 .card .cb{padding:1.8rem}
+.c3 .card .go{color:var(--gold);font-weight:600}
+@media (max-width:980px){.cards.c3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.cards.c3{grid-template-columns:1fr}}
