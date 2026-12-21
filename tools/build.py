@@ -125,7 +125,7 @@ page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık 
 <p class="lead">Formu doldurun, mesajınız WhatsApp üzerinden bize iletilsin ve size en kısa sürede dönüş yapalım.</p>
 <dl><div><dt>Telefon</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
 <div><dt>Çalışma saatleri</dt><dd>{HOURS}</dd></div><div><dt>Adres</dt><dd>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</dd></div></dl>
-<iframe class="map" width="100%" height="340" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nursanlar+Plaza-3+Cevizli+Kartal+%C4%B0stanbul&amp;hl=tr&amp;z=16&amp;output=embed"></iframe></div>
+<iframe class="map" width="100%" height="340" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nursanlar+Plaza-3+Cevizli+Kartal+%C4%B0stanbul&amp;hl=tr&amp;z=16&amp;output=embed"></iframe><p style="margin-top:.8rem"><a class="more" href="https://maps.app.goo.gl/Cpdb867kuLqZwo14A" rel="noopener" target="_blank">Haritalar’da aç →</a></p></div>
 <form class="wa" id="f"><label>Adınız soyadınız<input autocomplete="name" name="ad" required></label>
 <label>Hukuki konu<input name="konu" placeholder="Örneğin: kira, boşanma, iş kazası" required></label>
 <label>Konunuz<textarea name="msg" required></textarea></label>
