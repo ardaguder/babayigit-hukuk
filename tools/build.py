@@ -74,13 +74,14 @@ page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanl�
 <section class="alt"><div class="wrap"><h2>Anadolu Yakası’nda hukuki destek</h2><p class="lead">Büromuz Kartal’dadır. İlçenizi seçerek bölgenize özel bilgilere ulaşabilirsiniz.</p>{chips()}</div></section>''', active="anasayfa")
 
 # Hakkımızda
+PORTRAIT = '<img alt="Av. Fatma Babayiğit" height="800" loading="lazy" src="/assets/team/fatma-babayigit.jpg" width="600">' if (ROOT / "assets" / "team" / "fatma-babayigit.jpg").exists() else '<div aria-hidden="true" class="mono">FB</div>'
 page("/hakkimizda/", "Hakkımızda | " + NAME, "Babayiğit Hukuk ve Danışmanlık; açık iletişim, titiz hazırlık ve gizlilik ilkeleriyle Kartal’da hukuki danışmanlık ve dava takibi sunar. Çalışma sürecimizi öğrenin.",
  f'''<section class="alt"><div class="wrap about"><div><h1 class="h2">Adaletin terazisi, işimizin pusulası</h1>
 <p>Logomuzdaki terazi hakkaniyeti, pergel ölçülülüğü, kalkan ise müvekkilimizi koruma sorumluluğunu simgeler.</p>
 <p>Her dosyayı ayrı bir hikâye olarak ele alır, süreci baştan sona şeffaf biçimde paylaşırız. Müvekkilimiz neyin, ne zaman ve neden yapıldığını her aşamada bilir.</p></div>
 <div class="pillars"><div><h3>Açık iletişim</h3><p>Karmaşık hukuki süreçleri sade bir dille anlatırız.</p></div><div><h3>Titiz hazırlık</h3><p>Her dosya, delilden mevzuata kadar ayrıntılı incelenir.</p></div><div><h3>Gizlilik</h3><p>Paylaştığınız bilgiler avukatlık sırrı kapsamında korunur.</p></div></div></div></section>
 <section><div class="wrap"><h2>Kadromuz</h2><p class="lead">Dosyanızı hangi avukatların yürüteceğini baştan bilirsiniz.</p>
-<div class="team2 one"><div class="pp"><div aria-hidden="true" class="mono xl">FB</div><h3>Av. Fatma Babayiğit</h3><p class="role">Kurucu Avukat</p></div></div></div></section>
+<div class="member"><div class="portrait">{PORTRAIT}</div><div class="mi"><h3>Av. Fatma Babayiğit</h3><p class="role">Kurucu Avukat</p><p>Babayiğit Hukuk ve Danışmanlık’ın kurucusu olarak dosyaları baştan sona takip eder ve müvekkillerini sürecin her aşamasında bilgilendirir.</p><div class="btns"><a class="btn fill" href="tel:{TEL_INTL}">{TEL}</a><a class="btn" href="mailto:{MAIL}">E-posta gönderin</a></div></div></div></div></section>
 <section class="alt"><div class="wrap"><h2>Süreç nasıl işler?</h2><p class="lead">İlk görüşmeden dosyanın sonuçlanmasına kadar izleyeceğimiz yol.</p>
 <ol class="steps"><li><h3>Ön görüşme</h3><p>Durumunuzu dinler, olası hukuki yolları ve beklentileri birlikte değerlendiririz.</p></li><li><h3>Strateji ve vekâlet</h3><p>Yol haritasını, süreyi ve ücret çerçevesini yazılı olarak netleştiririz.</p></li><li><h3>Takip ve bilgilendirme</h3><p>Dosyanın her gelişmesini sizinle düzenli olarak paylaşırız.</p></li></ol></div></section>''',
  active="hakkimizda", trail=[("Anasayfa", "/"), ("Hakkımızda", "/hakkimizda/")])

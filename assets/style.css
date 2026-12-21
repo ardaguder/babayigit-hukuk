@@ -109,3 +109,10 @@ footer{background:var(--navy);color:var(--on-navy-muted);font-size:.95rem}
 .c3 .card .go{color:var(--gold);font-weight:600}
 @media (max-width:980px){.cards.c3{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.cards.c3{grid-template-columns:1fr}}
+.member{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:3rem;align-items:center;margin-top:1.5rem}
+.portrait{aspect-ratio:3/4;border:1px solid var(--line);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .mono{width:100%;height:100%;border:0;background:var(--navy-2);font-size:5rem}
+.mi h3{font-size:1.6rem;margin-bottom:.3rem}.mi .role{color:var(--gold);font-weight:600;margin:0 0 1rem}
+.mi .btns{margin-top:1.5rem}
+@media (max-width:700px){.member{grid-template-columns:1fr;gap:1.5rem}.portrait{max-width:300px}}
