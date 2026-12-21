@@ -47,7 +47,7 @@ h1.h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.2;margin-bottom:1rem}
 .steps li{counter-increment:s;padding-top:1.2rem;border-top:2px solid var(--gold)}
 .steps li::before{content:counter(s) ". adım";display:block;color:var(--gold);font-size:.95rem;margin-bottom:.4rem}
 .steps h3{font-size:1.15rem;margin-bottom:.4rem}.steps p{margin:0;color:var(--muted)}
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
 .info dl{margin:0;display:grid;gap:1.2rem}.info dt{color:var(--muted);font-size:.95rem}
 .info dd{margin:0;font-family:var(--serif);font-size:1.2rem}.info dd a{text-decoration:none}.info dd a:hover{color:var(--gold)}
 form{display:grid;gap:1rem}
@@ -61,7 +61,7 @@ form.wa input:not([type=checkbox]),form.wa textarea{background:#0c1423;color:var
 form.wa textarea{min-height:150px}
 form.wa .chk{display:flex;align-items:flex-start;gap:.7rem;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem;color:var(--on-navy-muted)}
 form.wa .chk input{width:20px;height:20px;flex:none;margin-top:.1rem;accent-color:var(--gold)}
-form.wa .btn{justify-self:stretch;width:100%;text-align:center;background:var(--gold-soft);color:#101826}
+form.wa .btn{justify-self:start;width:33.33%;min-width:max-content;padding-inline:1.6rem;text-align:center;background:var(--gold-soft);color:#101826}
 form.wa .btn:hover{background:#dcbd8d}
 .note{font-size:.88rem;color:var(--muted);margin:0}
 .page-head{background:var(--navy);color:var(--on-navy);padding:3.5rem 0}
