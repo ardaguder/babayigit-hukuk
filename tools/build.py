@@ -23,6 +23,8 @@ NAV = [("anasayfa", "Anasayfa", "/"), ("hakkimizda", "Hakkımızda", "/hakkimizd
 NOTE = '<p class="note" style="margin-top:1.5rem">Bu yazı genel bilgilendirme amaçlıdır; hukuki görüş niteliği taşımaz.</p>'
 CTA = f'<div class="cta"><p><b>Hukuki destek için bizi arayın:</b> <a class="more" href="tel:{TEL_INTL}">{TEL}</a></p><a class="btn fill" href="/iletisim/">Randevu talep edin</a></div>'
 
+import hashlib
+CSSV = hashlib.md5((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # önbellek aşımı
 def page(path, title, desc, body, active="", trail=None, schema=None, script="", noindex=False):
     if not noindex: urls.append(path)
     nav = "".join(f'<a href="{u}"{" aria-current=page" if k == active else ""}>{n}</a>' for k, n, u in NAV)
@@ -39,7 +41,7 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Marcellus&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">{"".join(ld(s) for s in sch)}</head><body>
+<link rel="stylesheet" href="/assets/style.css?v={CSSV}">{"".join(ld(s) for s in sch)}</head><body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><nav aria-label="Ana menü">{nav}</nav></div></header>
 <main id="icerik">{body}</main>
@@ -122,8 +124,8 @@ page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık 
  f'''<section class="alt"><div class="wrap contact"><div class="info"><h1 class="h2">İletişim</h1>
 <p class="lead">Formu doldurun, mesajınız WhatsApp üzerinden bize iletilsin ve size en kısa sürede dönüş yapalım.</p>
 <dl><div><dt>Telefon</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
-<div><dt>Adres</dt><dd>{ADDR}</dd></div><div><dt>Çalışma saatleri</dt><dd>{HOURS}</dd></div></dl>
-<iframe class="map" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nursanlar+Plaza-3+Cevizli+Kartal+%C4%B0stanbul&amp;hl=tr&amp;z=16&amp;output=embed"></iframe></div>
+<div><dt>Çalışma saatleri</dt><dd>{HOURS}</dd></div><div><dt>Adres</dt><dd>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</dd></div></dl>
+<iframe class="map" width="100%" height="340" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nursanlar+Plaza-3+Cevizli+Kartal+%C4%B0stanbul&amp;hl=tr&amp;z=16&amp;output=embed"></iframe></div>
 <form class="wa" id="f"><label>Adınız soyadınız<input autocomplete="name" name="ad" required></label>
 <label>Hukuki konu<input name="konu" placeholder="Örneğin: kira, boşanma, iş kazası" required></label>
 <label>Konunuz<textarea name="msg" required></textarea></label>
