@@ -60,7 +60,7 @@ def chips(skip=None): return '<ul class="chips">' + "".join(f'<li><a href="/blog
 page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
  f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınızı bilen, sizi dinleyen bir hukuk ofisi.</h1>
 <p>Babayiğit Hukuk ve Danışmanlık; dava takibinden sözleşme danışmanlığına kadar her aşamada açık, ölçülü ve sonuç odaklı hukuki destek sunar.</p>
-<div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a><a class="btn line" href="/calisma-alanlari/">Çalışma alanlarımız</a></div></div><div class="logo">{COURT}</div></div></div>
+<div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a><a class="btn line" href="/calisma-alanlari/">Çalışma alanlarımız</a></div></div></div></div>
 <section><div class="wrap"><h2>Uzmanlık alanlarımız</h2><p class="lead">Her dosyada aynı özen: dinlemek, planlamak, açıkça bilgilendirmek.</p>
 <ul class="chips">{"".join(f'<li><a href="/calisma-alanlari/{a[0]}/">{a[1]}</a></li>' for a in AREAS)}</ul>
 <p><a class="more" href="/calisma-alanlari/">Tüm çalışma alanlarını gör →</a></p></div></section>
