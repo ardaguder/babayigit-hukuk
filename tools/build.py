@@ -54,6 +54,11 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 def phead(h1, p, back=None):
     b = f'<a class="back" href="{back[1]}">← {back[0]}</a>' if back else ""
     return f'<div class="page-head"><div class="wrap">{b}<h1>{esc(h1)}</h1><p>{esc(p)}</p></div></div>'
+has = lambda d: (ROOT / "assets" / "blog" / (d["slug"].removesuffix("-avukat") + ".jpg")).exists()
+def img(d, w=1920, h=1080):
+    alt = d["name"] + " Avukatlık: Hukuki Danışmanlık ve Dava Takibi"
+    if has(d): return f'<img alt="{alt}" class="cimg" decoding="async" height="{h}" loading="lazy" src="/assets/blog/{d["slug"].removesuffix("-avukat")}.jpg" width="{w}">'
+    return ico(d["icon"], "cimg", alt)
 def chips(skip=None): return '<ul class="chips">' + "".join(f'<li><a href="/blog/{d["slug"]}/">{d["name"]} Avukat</a></li>' for d in DISTRICTS if d["slug"] != skip) + "</ul>"
 
 # Anasayfa
@@ -93,7 +98,7 @@ for s, n, i, k, t, desc, blocks in AREAS:
 # Blog
 page("/blog/", "Blog: İstanbul Anadolu Yakası Avukat Rehberi | " + NAME, "Pendik, Kartal ve İstanbul Anadolu Yakası’nın tüm ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.",
  phead("Blog", "Pendik ve İstanbul Anadolu Yakası’nın ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.") +
- '<section><div class="wrap"><div class="cards">' + "".join(f'<a class="card" href="/blog/{d["slug"]}/">{ico(d["icon"], "cimg", d["name"] + " Avukatlık: Hukuki Danışmanlık ve Dava Takibi")}<div class="cb"><h3>{d["name"]} Avukatlık: Hukuki Danışmanlık ve Dava Takibi</h3><p>{esc(d["desc"])}</p></div></a>' for d in DISTRICTS) +
+ '<section><div class="wrap"><div class="cards">' + "".join(f'<a class="card" href="/blog/{d["slug"]}/">{img(d)}<div class="cb"><h3>{d["name"]} Avukatlık: Hukuki Danışmanlık ve Dava Takibi</h3><p>{esc(d["desc"])}</p></div></a>' for d in DISTRICTS) +
  '</div><p class="note" style="margin-top:2rem">Bu yazılar genel bilgilendirme amaçlıdır; hukuki görüş niteliği taşımaz.</p></div></section>',
  active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/")])
 for d in DISTRICTS:
@@ -101,9 +106,9 @@ for d in DISTRICTS:
     body = (f"<p>{esc(d['intro'])}</p>" if d["intro"] else "") + "".join(f"<h2>{esc(h)}</h2><p>{esc(b)}</p>" for h, b in d["blocks"])
     if d["close"]: body += f"<p>{n} ve çevresindeki müvekkillerimize Kartal’daki büromuzdan hizmet veriyoruz; ilk görüşme için bizi arayabilirsiniz.</p>"
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t, "description": d["desc"], "datePublished": DATE, "dateModified": DATE, "inLanguage": "tr",
-           "mainEntityOfPage": SITE + p, "author": {"@id": SITE + "/#firma"}, "publisher": {"@id": SITE + "/#firma"}, "image": SITE + "/assets/og.png"}
+           "mainEntityOfPage": SITE + p, "author": {"@id": SITE + "/#firma"}, "publisher": {"@id": SITE + "/#firma"}, "image": SITE + (f"/assets/blog/{d['slug'].removesuffix('-avukat')}.jpg" if has(d) else "/assets/og.png")}
     page(p, f"{t} | Babayiğit Hukuk", d["desc"], phead(t, d["desc"], ("Tüm yazılar", "/blog/")) +
-     f'<section><div class="wrap art">{body}{CTA}{NOTE}<div class="related"><h2>Diğer ilçeler</h2>{chips(d["slug"])}</div></div></section>',
+     f'<section><div class="wrap art">{img(d).replace("lazy", "eager") if has(d) else ""}{body}{CTA}{NOTE}<div class="related"><h2>Diğer ilçeler</h2>{chips(d["slug"])}</div></div></section>',
      active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], schema=[art])
 
 # İletişim
