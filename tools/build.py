@@ -103,7 +103,7 @@ def marquee():
 page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da sigorta, ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
  f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınızı bilen, sizi dinleyen bir hukuk ofisi.</h1>
 <p>Babayiğit Hukuk ve Danışmanlık; dava takibinden sözleşme danışmanlığına kadar her aşamada açık, ölçülü ve sonuç odaklı hukuki destek sunar.</p>
-<div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a><a class="btn line" href="/calisma-alanlari/">Çalışma alanlarımız</a></div></div></div></div>
+<div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a></div></div></div></div>
 <section class="light"><div class="wrap"><h2>Çalışma alanlarımız</h2><p class="lead">Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.</p>
 {area_cards()}
 <p style="margin-top:2rem"><a class="more" href="/calisma-alanlari/">Tüm çalışma alanlarını gör →</a></p></div></section>
