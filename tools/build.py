@@ -19,7 +19,7 @@ WA_SVG = '<svg aria-hidden="true" fill="#fff" height="32" viewBox="0 0 24 24" wi
 COURT = '<svg aria-label="Sütunlu adliye binası çizimi" fill="none" role="img" stroke="#b38b4a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 360 320"><path d="M40 110 180 40 320 110Z"/><circle cx="180" cy="86" r="12"/><rect height="16" width="260" x="50" y="118"/><g><rect height="110" width="24" x="63" y="142"/><rect height="110" width="24" x="116" y="142"/><rect height="110" width="24" x="168" y="142"/><rect height="110" width="24" x="220" y="142"/><rect height="110" width="24" x="273" y="142"/></g><path d="M75 150v94M128 150v94M180 150v94M232 150v94M285 150v94" opacity=".55" stroke-width="1.5"/><rect height="10" width="260" x="50" y="252"/><rect height="10" width="288" x="36" y="262"/><rect height="10" width="316" x="22" y="272"/></svg>'
 ico = lambda i, cls="ill", label="": f'<svg aria-label="{esc(label)}" class="{cls}" role="img" viewBox="0 0 160 110"><use href="/assets/sprite.svg#{i}"/></svg>'
 emb = lambda w, h: f'<svg aria-hidden="true" class="emb" height="{h}" viewBox="0 0 1244 1108" width="{w}"><use href="/assets/sprite.svg#emblem"/></svg>'
-NAV = [("anasayfa", "Anasayfa", "/"), ("hakkimizda", "Hakkımızda", "/hakkimizda/"), ("calisma", "Çalışma alanları", "/calisma-alanlari/"), ("hesaplama", "Hesaplamalar", "/hesaplamalar/"), ("baglantilar", "Bağlantılar", None), ("blog", "Blog", "/blog/"), ("iletisim", "İletişim", "/iletisim/")]
+NAV = [("anasayfa", "Anasayfa", "/"), ("hakkimizda", "Hakkımızda", "/hakkimizda/"), ("calisma", "Hizmetlerimiz", "/calisma-alanlari/"), ("hesaplama", "Hesaplamalar", "/hesaplamalar/"), ("baglantilar", "Bağlantılar", "/baglantilar/"), ("blog", "Blog", "/blog/"), ("iletisim", "İletişim", "/iletisim/")]
 CALCS = [("kidem-tazminati", "Kıdem tazminatı", "i-is", "İşe giriş ve çıkış tarihinizle kıdem tazminatınızı hesaplayın."),
          ("trafik-kazasi-tazminati", "Trafik kazası tazminatı", "i-sigorta", "Yaralanma ve ölümlü kazalarda bilgilerinizi avukatlarımıza iletin."),
          ("arac-deger-kaybi-ve-hasar-tazminati", "Araç değer kaybı ve hasar tazminatı", "i-sozlesme", "Aracınızın hasar ve değer kaybı dosyası için ön değerlendirme isteyin.")]
@@ -27,9 +27,10 @@ LINK_GROUPS = [
  ("Yargı ve Adalet Kurumları", [("T.C. Adalet Bakanlığı", "https://www.adalet.gov.tr"), ("UYAP Vatandaş Portalı", "https://vatandas.uyap.gov.tr"), ("Anayasa Mahkemesi", "https://www.anayasa.gov.tr"), ("Yargıtay Başkanlığı", "https://www.yargitay.gov.tr"), ("Danıştay Başkanlığı", "https://www.danistay.gov.tr"), ("Uyuşmazlık Mahkemesi", "https://www.uyusmazlik.gov.tr")]),
  ("Meslek Örgütleri", [("Türkiye Barolar Birliği (TBB)", "https://www.barobirlik.org.tr"), ("İstanbul Barosu", "https://www.istanbulbarosu.org.tr")]),
  ("Mevzuat ve Resmî Yayınlar", [("Mevzuat Bilgi Sistemi", "https://www.mevzuat.gov.tr"), ("T.C. Resmî Gazete", "https://www.resmigazete.gov.tr"), ("e-Devlet Kapısı", "https://www.turkiye.gov.tr")]),
- ("Alternatif Çözüm ve Tahkim", [("Sigorta Tahkim Komisyonu", "https://www.sigortatahkim.org"), ("Tüketici Hakem Heyeti Başvurusu", "https://www.turkiye.gov.tr"), ("Arabuluculuk Daire Başkanlığı", "https://adb.adalet.gov.tr"), ("Kişisel Verileri Koruma Kurumu (KVKK)", "https://www.kvkk.gov.tr"), ("Kamu Denetçiliği Kurumu (Ombudsmanlık)", "https://www.ombudsman.gov.tr")]),
+ ("Alternatif Çözüm ve Tahkim", [("Sigorta Tahkim Komisyonu", "https://www.sigortatahkim.org"), ("Tüketici Hakem Heyeti Başvurusu", "https://ticaret.gov.tr/tuketici/tuketici-hakem-heyetleri"), ("Arabuluculuk Daire Başkanlığı", "https://adb.adalet.gov.tr"), ("Kişisel Verileri Koruma Kurumu (KVKK)", "https://www.kvkk.gov.tr"), ("Kamu Denetçiliği Kurumu (Ombudsmanlık)", "https://www.ombudsman.gov.tr")]),
 ]
 SUB = {"calisma": [(n, f"/calisma-alanlari/{x[0]}/") for x in AREAS for n in [x[1]]], "hesaplama": [(n, f"/hesaplamalar/{sl}/") for sl, n, _, _ in CALCS], "baglantilar": []}
+SUBG = {"calisma": [("Hizmetlerimiz", SUB["calisma"][:3]), ("", SUB["calisma"][3:])], "hesaplama": [("Hesaplama araçları", SUB["hesaplama"][:1]), ("", SUB["hesaplama"][1:2]), ("", SUB["hesaplama"][2:])], "baglantilar": LINK_GROUPS}
 NOTE = '<p class="note" style="margin-top:1.5rem">Bu yazı genel bilgilendirme amaçlıdır; hukuki görüş niteliği taşımaz.</p>'
 CTA = f'<div class="cta"><p><b>Hukuki destek için bizi arayın:</b> <a class="more" href="tel:{TEL_INTL}">{TEL}</a></p><a class="btn fill" href="/iletisim/">Randevu talep edin</a></div>'
 
@@ -39,7 +40,7 @@ NAV_JS = r'''<script>(function(){var h=document.querySelector('header.top'),b=h.
 b.addEventListener('click',function(){var o=!h.classList.contains('open');h.classList.toggle('open',o);t(b,o);b.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
 h.querySelectorAll('.st,.dl').forEach(function(x){x.addEventListener('click',function(){var d=x.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);t(x,o)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');t(b,false);b.focus()}})})();</script>'''
-fcta = '<div class="f-cta"><div><span class="eyebrow">İLETİŞİM</span><h2>Bir görüşmeyle başlayalım.</h2><p>Görüşme talebinizi iletin veya ofisimizi arayın.</p></div><a class="btn fill" href="/iletisim/">Randevu talep edin <span aria-hidden="true">→</span></a></div>'
+fcta = '<div class="f-cta"><div><span class="eyebrow">İLETİŞİM</span><h2>Hemen görüşmeye başlayalım.</h2><p>Görüşme talebinizi iletin veya ofisimizi arayın.</p></div><a class="btn fill" href="/iletisim/">Randevu talep edin <span aria-hidden="true">→</span></a></div>'
 
 _ic = lambda p: f'<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">{p}</svg>'
 _so = lambda u, n, p: f'<a aria-label="{n}" class="so" href="{u}" rel="noopener" target="_blank" title="{n}">{_ic(p)}</a>'
@@ -56,8 +57,8 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
     def _a(k, n, u): return f'<a href="{u}"{" aria-current=page" if k == active else ""}>{n}</a>'
     sublink = lambda sn, su: f'<a href="{su}"' + (' target="_blank" rel="noopener"' if su.startswith("http") else "") + f'>{sn}</a>'
     head = lambda k, n, u: f'<button type="button" class="dl" aria-haspopup="true" aria-expanded="false">{n}</button>' if u is None else _a(k, n, u) + f'<button type="button" class="st" aria-expanded="false" aria-label="{n} alt menüsü"></button>'
-    subs = lambda k: "".join(f'<div class="sg"><b>{g}</b>' + "".join(sublink(sn, su) for sn, su in it) + '</div>' for g, it in LINK_GROUPS) if k == "baglantilar" else "".join(sublink(sn, su) for sn, su in SUB[k])
-    nav = "".join(f'<div class="dd">{head(k, n, u)}<div class="sub{" wide" if k == "baglantilar" else ""}">' + subs(k) + '</div></div>' if k in SUB else _a(k, n, u) for k, n, u in NAV)
+    subs = lambda k: "".join(f'<div class="sg"><b>{g}</b>' + "".join(sublink(sn, su) for sn, su in it) + '</div>' for g, it in SUBG[k])
+    nav = "".join(f'<div class="dd">{head(k, n, u)}<div class="sub mega">' + subs(k) + '</div></div>' if k in SUB else _a(k, n, u) for k, n, u in NAV)
     sch = [ORG] if path == "/" else [{"@context": "https://schema.org", "@type": "LegalService", "@id": SITE + "/#firma", "name": NAME}]
     if trail: sch.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(trail)]})
     sch += schema or []
@@ -76,9 +77,9 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><button type="button" class="nb" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span></button><nav id="nav" aria-label="Ana menü">{nav}</nav></div></header>
 <main id="icerik">{body}</main>
 <footer><div class="wrap">{fcta}<div class="f-top"><div class="f-brand"><a aria-label="{NAME}, anasayfa" class="brand lg" href="/">{emb(108, 96)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a>
-<p>Sigorta, ceza, aile, iş ve gayrimenkul hukukunda dava takibi ve hukuki danışmanlık.</p><p style="margin-top:.8rem">Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</p></div>
-<div class="f-cols"><div class="f-col"><h4>Çalışma alanları</h4>{fa}</div><div class="f-col"><h4>Kurumsal</h4><a href="/cerezler/">Çerez politikamız</a><a href="/gizlilik/">Gizlilik politikamız</a><a href="/sss/">Sıkça Sorulan Sorular</a><a href="/hesaplamalar/">Hesaplamalar</a><a href="/baglantilar/">Bağlantılar</a><a href="/kvkk/">KVKK</a></div><div class="f-col soc">{SOC}</div></div></div>
-<div class="f-bottom"><span>© 2026 {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="mailto:{MAIL}">{MAIL}</a></div></div></div></footer>
+<p>Bireylere ve işletmelere sigorta, ceza, aile, iş ve gayrimenkul<br>hukukunda dava takibi ve hukuki danışmanlık.</p><p class="f-addr"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="18"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</span></p></div>
+<div class="f-cols"><div class="f-col"><h4>Hizmetlerimiz</h4>{fa}</div><div class="f-col"><h4>Kurumsal</h4><a href="/cerezler/">Çerez politikamız</a><a href="/gizlilik/">Gizlilik politikamız</a><a href="/sss/">Sıkça Sorulan Sorular</a><a href="/hesaplamalar/">Hesaplamalar</a><a href="/baglantilar/">Bağlantılar</a><a href="/kvkk/">KVKK</a></div><div class="f-col soc">{SOC}</div></div></div>
+<div class="f-bottom"><span><b>© 2026</b> {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="mailto:{MAIL}">{MAIL}</a></div></div></div></footer>
 <div class="fab"><a aria-label="WhatsApp ile yazın" class="fab-wa" href="https://wa.me/{WA}" rel="noopener" target="_blank" title="WhatsApp">{WA_SVG}</a></div>{script}
 {NAV_JS}
 </body></html>'''
@@ -115,7 +116,7 @@ page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanl�
  f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınızı bilen, sizi dinleyen bir hukuk ofisi.</h1>
 <p>Babayiğit Hukuk ve Danışmanlık; dava takibinden sözleşme danışmanlığına kadar her aşamada açık, ölçülü ve sonuç odaklı hukuki destek sunar.</p>
 <div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a></div></div></div></div>
-<section class="light"><div class="wrap"><h2>Çalışma alanlarımız</h2><p class="lead">Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.</p>
+<section class="light"><div class="wrap"><h2>Hizmetlerimiz</h2><p class="lead">Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.</p>
 {area_cards()}
 <p style="margin-top:2rem"><a class="more" href="/calisma-alanlari/">Tüm çalışma alanlarını gör →</a></p></div></section>
 <section class="alt light"><div class="wrap"><div class="abs"><div><h2>Hakkımızda</h2><p>Babayiğit Hukuk ve Danışmanlık, Kartal’da sigorta, ceza, aile, iş, gayrimenkul ve ticaret hukuku alanlarında hukuki danışmanlık ve dava takibi hizmeti verir.</p><p>Her dosyayı ayrı bir hikâye olarak ele alır, süreci baştan sona şeffaf biçimde paylaşırız. Müvekkilimiz neyin, ne zaman ve neden yapıldığını her aşamada bilir.</p><p style="margin-top:1.6rem"><a class="more" href="/hakkimizda/">Hakkımızda daha fazlası →</a></p></div>{ABS_FIG}</div></div></section>
@@ -136,17 +137,17 @@ page("/hakkimizda/", "Hakkımızda | " + NAME, "Babayiğit Hukuk ve Danışmanl�
 <ol class="steps"><li><h3>Ön görüşme</h3><p>Durumunuzu dinler, olası hukuki yolları ve beklentileri birlikte değerlendiririz.</p></li><li><h3>Strateji ve vekâlet</h3><p>Yol haritasını, süreyi ve ücret çerçevesini yazılı olarak netleştiririz.</p></li><li><h3>Takip ve bilgilendirme</h3><p>Dosyanın her gelişmesini sizinle düzenli olarak paylaşırız.</p></li></ol></div></section>''',
  active="hakkimizda", trail=[("Anasayfa", "/"), ("Hakkımızda", "/hakkimizda/")])
 
-# Çalışma alanları
+# Hizmetlerimiz
 page("/calisma-alanlari/", "Çalışma Alanları: Sigorta, Ceza, Aile, İş | " + NAME, "Ceza hukuku, aile hukuku, iş hukuku, gayrimenkul ve miras hukuku, ticaret ve sözleşmeler ile sigorta hukuku alanlarında Kartal’da hukuki danışmanlık ve dava takibi.",
- phead("Çalışma alanları", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.") +
+ phead("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.") +
  '<section class="light"><div class="wrap">' + area_cards() + '</div></section>',
- active="calisma", trail=[("Anasayfa", "/"), ("Çalışma alanları", "/calisma-alanlari/")])
+ active="calisma", trail=[("Anasayfa", "/"), ("Hizmetlerimiz", "/calisma-alanlari/")])
 for s, n, i, k, t, desc, blocks in AREAS:
     p = f"/calisma-alanlari/{s}/"
-    page(p, f"{t} | Babayiğit Hukuk", desc, phead(t, desc, ("Çalışma alanları", "/calisma-alanlari/")) +
+    page(p, f"{t} | Babayiğit Hukuk", desc, phead(t, desc, ("Hizmetlerimiz", "/calisma-alanlari/")) +
      '<section><div class="wrap art">' + aimg(s, t, "eager") + "".join(f"<h2>{esc(h)}</h2><p>{esc(b)}</p>" for h, b in blocks) + CTA + NOTE +
      '<div class="related"><h2>İlçenize özel bilgiler</h2>' + chips() + '</div></div></section>', active="calisma",
-     trail=[("Anasayfa", "/"), ("Çalışma alanları", "/calisma-alanlari/"), (t, p)])
+     trail=[("Anasayfa", "/"), ("Hizmetlerimiz", "/calisma-alanlari/"), (t, p)])
 
 # Blog
 page("/blog/", "Blog: Anadolu Yakası Avukat Rehberi | " + NAME, "Pendik, Kartal ve İstanbul Anadolu Yakası’nın tüm ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.",
@@ -258,7 +259,7 @@ _legal("gizlilik", "Gizlilik Politikası", f"{NAME} gizlilik politikası: hangi 
  + _sec("Haklarınız", 'Kişisel verilerinize ilişkin haklarınız ve başvuru yolları <a class="more" href="/kvkk/">KVKK Aydınlatma Metni</a> sayfasında açıklanmıştır.')
  + _sec("Değişiklikler", "Bu politikayı gerektiğinde güncelleyebiliriz. Güncel sürüm her zaman bu sayfada yayımlanır."))
 
-page("/baglantilar/", "Faydalı Bağlantılar | " + NAME, "Yargı kurumları, meslek örgütleri, mevzuat ve alternatif çözüm kurumlarının resmî internet sitelerine bağlantılar.", phead("Bağlantılar", "Hukuki işlemlerinizde sık başvurulan resmî kurumların internet siteleri.") + '<section class="light"><div class="wrap">' + "".join(f'<h2 class="lk">{g}</h2><ul class="lks">' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a><span>{u.split("//")[1].removeprefix("www.")}</span></li>' for n, u in it) + '</ul>' for g, it in LINK_GROUPS) + '<p class="note">Bu siteler ilgili kurumlara aittir; içeriklerinden büromuz sorumlu değildir.</p></div></section>', trail=[("Anasayfa", "/"), ("Bağlantılar", "/baglantilar/")])
+page("/baglantilar/", "Faydalı Bağlantılar | " + NAME, "Yargı kurumları, meslek örgütleri, mevzuat ve alternatif çözüm kurumlarının resmî internet sitelerine bağlantılar.", phead("Bağlantılar", "Hukuki işlemlerinizde sık başvurulan resmî kurumların internet siteleri.") + '<section class="light"><div class="wrap"><div class="lkg">' + "".join(f'<div class="sg"><b>{g}</b>' + "".join(f'<a href="{u}" rel="noopener" target="_blank">{n}</a>' for n, u in it) + '</div>' for g, it in LINK_GROUPS) + '</div><p class="note">Bu siteler ilgili kurumlara aittir; içeriklerinden büromuz sorumlu değildir.</p></div></section>', active="baglantilar", trail=[("Anasayfa", "/"), ("Bağlantılar", "/baglantilar/")])
 
 _FAQ = [
  ("Randevuyu nasıl alabilirim?", f"Bizi {TEL} numaralı telefondan arayabilir, WhatsApp’tan yazabilir, {MAIL} adresine e-posta gönderebilir veya İletişim sayfasındaki formu kullanabilirsiniz. Çalışma saatlerimiz: {HOURS}."),
@@ -289,7 +290,7 @@ _legal("kvkk", "KVKK Aydınlatma Metni", f"{NAME} KVKK aydınlatma metni: veri s
  + _sec("Başvuru yöntemi", f"Taleplerinizi, kimliğinizi tespit edecek bilgilerle birlikte yazılı olarak {ADDR} adresine iletebilir veya {MAIL} adresine e-posta ile gönderebilirsiniz. Başvurular, talebin niteliğine göre en geç otuz gün içinde sonuçlandırılır."))
 
 page("/404.html", "Sayfa bulunamadı | " + NAME, "Aradığınız sayfa bulunamadı.",
- '<section><div class="wrap art"><h1>Sayfa bulunamadı</h1><p>Aradığınız sayfa taşınmış veya silinmiş olabilir.</p><div class="btns"><a class="btn fill" href="/">Anasayfa</a><a class="btn fill" href="/calisma-alanlari/">Çalışma alanları</a></div></div></section>', noindex=True)
+ '<section><div class="wrap art"><h1>Sayfa bulunamadı</h1><p>Aradığınız sayfa taşınmış veya silinmiş olabilir.</p><div class="btns"><a class="btn fill" href="/">Anasayfa</a><a class="btn fill" href="/calisma-alanlari/">Hizmetlerimiz</a></div></div></section>', noindex=True)
 
 pr = lambda u: "1.0" if u == "/" else ("0.8" if u.count("/") <= 2 else "0.7")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{pr(u)}</priority></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
