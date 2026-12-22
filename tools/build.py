@@ -29,10 +29,14 @@ CTA = f'<div class="cta"><p><b>Hukuki destek için bizi arayın:</b> <a class="m
 
 import hashlib
 CSSV = hashlib.md5((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # önbellek aşımı
+NAV_JS = r'''<script>(function(){var h=document.querySelector('header.top'),b=h.querySelector('.nb');function t(el,o){el.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(){var o=!h.classList.contains('open');h.classList.toggle('open',o);t(b,o);b.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
+h.querySelectorAll('.st').forEach(function(x){x.addEventListener('click',function(){var d=x.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);t(x,o)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');t(b,false);b.focus()}})})();</script>'''
 def page(path, title, desc, body, active="", trail=None, schema=None, script="", noindex=False):
     if not noindex: urls.append(path)
     def _a(k, n, u): return f'<a href="{u}"{" aria-current=page" if k == active else ""}>{n}</a>'
-    nav = "".join(f'<div class="dd">{_a(k, n, u)}<div class="sub">' + "".join(f'<a href="{su}">{sn}</a>' for sn, su in SUB[k]) + '</div></div>' if k in SUB else _a(k, n, u) for k, n, u in NAV)
+    nav = "".join(f'<div class="dd">{_a(k, n, u)}<button type="button" class="st" aria-expanded="false" aria-label="{n} alt menüsü"></button><div class="sub">' + "".join(f'<a href="{su}">{sn}</a>' for sn, su in SUB[k]) + '</div></div>' if k in SUB else _a(k, n, u) for k, n, u in NAV)
     sch = [ORG] if path == "/" else [{"@context": "https://schema.org", "@type": "LegalService", "@id": SITE + "/#firma", "name": NAME}]
     if trail: sch.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(trail)]})
     sch += schema or []
@@ -48,13 +52,14 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Marcellus&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSSV}">{"".join(ld(s) for s in sch)}</head><body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><nav aria-label="Ana menü">{nav}</nav></div></header>
+<header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><button type="button" class="nb" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span></button><nav id="nav" aria-label="Ana menü">{nav}</nav></div></header>
 <main id="icerik">{body}</main>
 <footer><div class="wrap"><div class="f-top"><div class="f-brand"><a aria-label="{NAME}, anasayfa" class="brand lg" href="/">{emb(108, 96)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a>
 <p>Sigorta, ceza, aile, iş ve gayrimenkul hukukunda dava takibi ve hukuki danışmanlık.</p><p style="margin-top:.8rem">Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</p></div>
 <div class="f-cols"><div class="f-col"><h4>Çalışma alanları</h4>{fa}</div><div class="f-col"><h4>Kurumsal</h4><a href="/kvkk/">KVKK</a><a href="/sss/">SSS</a><a href="/gizlilik/">Gizlilik</a><a href="/cerezler/">Çerezler</a></div><div class="f-col"><h4>Sosyal</h4><a href="https://www.instagram.com/babayigithukuk/" rel="noopener" target="_blank">Instagram</a><a href="https://x.com/babayigithukuk" rel="noopener" target="_blank">Twitter</a><a href="https://www.linkedin.com/company/babayigithukuk/" rel="noopener" target="_blank">LinkedIn</a><a href="https://wa.me/{WA}" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
 <div class="f-bottom"><span>© 2026 {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="mailto:{MAIL}">{MAIL}</a></div></div></div></footer>
 <div class="fab"><a aria-label="WhatsApp ile yazın" class="fab-wa" href="https://wa.me/{WA}" rel="noopener" target="_blank" title="WhatsApp">{WA_SVG}</a><a aria-label="Hemen arayın" class="fab-tel" href="tel:{TEL_INTL}" title="Ara">{TEL_SVG.replace('width="18"','width="26"').replace('height="18"','height="26"')}</a></div>{script}
+{NAV_JS}
 </body></html>'''
     html = re.sub(r'(href|src)="/(?!/)', rf'\1="{BASE}/', html) if BASE else html
     out = ROOT / "404.html" if path == "/404.html" else ROOT / path.lstrip("/") / "index.html"
