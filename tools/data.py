@@ -9,6 +9,13 @@ DATE = "2026-12-21"
 
 # slug, ad, ikon, kart/özet, meta title, bloklar [(h2, p)]
 AREAS = [
+ ("sigorta-hukuku","Sigorta hukuku","i-sigorta","Trafik ve kasko tazminatları, DASK ve hayat sigortası uyuşmazlıkları, itiraz ve tahkim başvuruları.",
+  "Sigorta Hukuku Avukatlığı","Trafik ve kasko tazminatı, DASK, hayat ve sağlık sigortası uyuşmazlıkları ile sigorta tahkim başvurularında hukuki destek ve dava takibi.",
+  [("Trafik kazası tazminatları","Kazadan sonra tedavi giderleri, çalışamama kaybı, destekten yoksun kalma, araç hasarı ve değer kaybı gibi maddi zararlar ile manevi tazminat talep edilebilir. Zorunlu trafik sigortası şirketi bu zararlardan sorumlu olabilir."),
+   ("Kasko ve araç hasarları","Kasko şirketinin hasarı eksik ödemesi, değer kaybı ya da hasarı reddetmesi hâlinde ekspertiz raporu ve poliçe şartları incelenerek itiraz yolu belirlenir."),
+   ("DASK ve konut sigortaları","Deprem veya konut hasarı sonrası bildirim ve belgelerin eksiksiz sunulması önemlidir. Hasar bedelinin düşük belirlendiği durumlarda itiraz ve dava yolları değerlendirilir."),
+   ("Hayat, sağlık ve ferdi kaza sigortaları","Sigortacı ödemeyi reddettiğinde ret gerekçesi poliçe ve beyan yükümlülükleri açısından incelenir."),
+   ("Başvuru yolu: şirket ve tahkim","Sigorta uyuşmazlıklarında önce sigorta şirketine yazılı başvuru yapılır. Cevap alınamazsa ya da ret gelirse Sigorta Tahkim Komisyonu’na veya mahkemeye başvurmak mümkündür. Süreler konusunda hızlı hareket etmek gerekir.")]),
  ("ceza-hukuku","Ceza hukuku","i-ceza","Soruşturma ve kovuşturma süreçlerinde savunma, müşteki vekilliği ve tutuklama itirazları.",
   "Ceza Hukuku Avukatlığı","Soruşturma, kovuşturma, tutuklamaya itiraz ve müşteki vekilliği alanlarında ceza hukuku danışmanlığı ve dava takibi.",
   [("Gözaltı ve ifade","Gözaltına alınan kişinin avukat yardımından yararlanma ve susma hakkı vardır. İfade vermeden önce bir ceza avukatıyla görüşmek savunmanın sağlam kurulmasını sağlar."),
@@ -44,13 +51,6 @@ AREAS = [
    ("Alacak tahsili ve icra takibi","Alacağın tahsili için ilamsız ve ilamlı icra yolları kullanılır. Ödeme emrine itiraz süresi yedi gündür; bu süre kaçırılırsa borç kesinleşebilir."),
    ("Çek ve senet uyuşmazlıkları","Çek ve senetlerden doğan alacaklarda şekil şartları ve sürelere dikkat edilir; gerekirse takip ve dava birlikte yürütülür."),
    ("Ticari uyuşmazlıklarda arabuluculuk","Birçok ticari davadan önce arabulucuya başvurmak zorunludur. Bu süreçte hazırlık ve müzakereyi birlikte yürütürüz.")]),
- ("sigorta-hukuku","Sigorta hukuku","i-sigorta","Trafik ve kasko tazminatları, DASK ve hayat sigortası uyuşmazlıkları, itiraz ve tahkim başvuruları.",
-  "Sigorta Hukuku Avukatlığı","Trafik ve kasko tazminatı, DASK, hayat ve sağlık sigortası uyuşmazlıkları ile sigorta tahkim başvurularında hukuki destek ve dava takibi.",
-  [("Trafik kazası tazminatları","Kazadan sonra tedavi giderleri, çalışamama kaybı, destekten yoksun kalma, araç hasarı ve değer kaybı gibi maddi zararlar ile manevi tazminat talep edilebilir. Zorunlu trafik sigortası şirketi bu zararlardan sorumlu olabilir."),
-   ("Kasko ve araç hasarları","Kasko şirketinin hasarı eksik ödemesi, değer kaybı ya da hasarı reddetmesi hâlinde ekspertiz raporu ve poliçe şartları incelenerek itiraz yolu belirlenir."),
-   ("DASK ve konut sigortaları","Deprem veya konut hasarı sonrası bildirim ve belgelerin eksiksiz sunulması önemlidir. Hasar bedelinin düşük belirlendiği durumlarda itiraz ve dava yolları değerlendirilir."),
-   ("Hayat, sağlık ve ferdi kaza sigortaları","Sigortacı ödemeyi reddettiğinde ret gerekçesi poliçe ve beyan yükümlülükleri açısından incelenir."),
-   ("Başvuru yolu: şirket ve tahkim","Sigorta uyuşmazlıklarında önce sigorta şirketine yazılı başvuru yapılır. Cevap alınamazsa ya da ret gelirse Sigorta Tahkim Komisyonu’na veya mahkemeye başvurmak mümkündür. Süreler konusunda hızlı hareket etmek gerekir.")]),
 ]
 
 # slug, ad, ikon, özet, giriş, [(h2,p)], kapanış cümlesi eklensin mi

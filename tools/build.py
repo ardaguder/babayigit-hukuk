@@ -46,9 +46,9 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><nav aria-label="Ana menü">{nav}</nav></div></header>
 <main id="icerik">{body}</main>
 <footer><div class="wrap"><div class="f-top"><div class="f-brand"><a aria-label="{NAME}, anasayfa" class="brand lg" href="/">{emb(108, 96)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a>
-<p>Ceza, aile, iş ve gayrimenkul hukukunda dava takibi ve hukuki danışmanlık.</p><p style="margin-top:.8rem">{ADDR}</p></div>
-<div class="f-cols"><div class="f-col"><h4>Hizmetler</h4>{fa}</div><div class="f-col"><h4>İletişim</h4><a href="/iletisim/">Randevu talep edin</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://wa.me/{WA}" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
-<div class="f-bottom"><span>© 2026 {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="tel:{TEL_INTL}">{TEL_SVG}{TEL}</a></div></div></div></footer>
+<p>Sigorta, ceza, aile, iş ve gayrimenkul hukukunda dava takibi ve hukuki danışmanlık.</p><p style="margin-top:.8rem">Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</p></div>
+<div class="f-cols"><div class="f-col"><h4>Çalışma alanları</h4>{fa}</div><div class="f-col"><h4>Kurumsal</h4><a href="/kvkk/">KVKK</a><a href="/sss/">SSS</a><a href="/gizlilik/">Gizlilik</a><a href="/cerezler/">Çerezler</a></div><div class="f-col"><h4>Sosyal</h4><a href="https://www.instagram.com/babayigithukuk/" rel="noopener" target="_blank">Instagram</a><a href="https://x.com/babayigithukuk" rel="noopener" target="_blank">Twitter</a><a href="https://www.linkedin.com/company/babayigithukuk/" rel="noopener" target="_blank">LinkedIn</a><a href="https://wa.me/{WA}" rel="noopener" target="_blank">WhatsApp</a></div></div></div>
+<div class="f-bottom"><span>© 2026 {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="mailto:{MAIL}">{MAIL}</a></div></div></div></footer>
 <div class="fab"><a aria-label="WhatsApp ile yazın" class="fab-wa" href="https://wa.me/{WA}" rel="noopener" target="_blank" title="WhatsApp">{WA_SVG}</a><a aria-label="Hemen arayın" class="fab-tel" href="tel:{TEL_INTL}" title="Ara">{TEL_SVG.replace('width="18"','width="26"').replace('height="18"','height="26"')}</a></div>{script}
 </body></html>'''
     html = re.sub(r'(href|src)="/(?!/)', rf'\1="{BASE}/', html) if BASE else html
@@ -68,7 +68,7 @@ def chips(skip=None): return '<ul class="chips">' + "".join(f'<li><a href="/blog
 def area_cards(): return '<div class="cards c3">' + "".join(f'<a class="card" href="/calisma-alanlari/{s}/">{ico(i, "cimg", n + " illüstrasyonu")}<div class="cb"><h3>{n}</h3><p>{esc(k)}</p><span class="go">Detaylar →</span></div></a>' for s, n, i, k, *_ in AREAS) + "</div>"
 
 # Anasayfa
-page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
+page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da sigorta, ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
  f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınızı bilen, sizi dinleyen bir hukuk ofisi.</h1>
 <p>Babayiğit Hukuk ve Danışmanlık; dava takibinden sözleşme danışmanlığına kadar her aşamada açık, ölçülü ve sonuç odaklı hukuki destek sunar.</p>
 <div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a><a class="btn line" href="/calisma-alanlari/">Çalışma alanlarımız</a></div></div></div></div>
@@ -80,19 +80,19 @@ page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanl�
 # Hakkımızda
 PORTRAIT = '<img alt="Av. Fatma Babayiğit" height="800" loading="lazy" src="/assets/team/fatma-babayigit.jpg" width="600">' if (ROOT / "assets" / "team" / "fatma-babayigit.jpg").exists() else '<div aria-hidden="true" class="mono">FB</div>'
 page("/hakkimizda/", "Hakkımızda | " + NAME, "Babayiğit Hukuk ve Danışmanlık; açık iletişim, titiz hazırlık ve gizlilik ilkeleriyle Kartal’da hukuki danışmanlık ve dava takibi sunar. Çalışma sürecimizi öğrenin.",
- f'''<section class="alt"><div class="wrap about"><div><h1 class="h2">Adaletin terazisi, işimizin pusulası</h1>
-<p>Logomuzdaki terazi hakkaniyeti, pergel ölçülülüğü, kalkan ise müvekkilimizi koruma sorumluluğunu simgeler.</p>
+ f'''<section class="alt light"><div class="wrap about"><div><h1 class="h2">Hakkımızda</h1>
+<p>Babayiğit Hukuk ve Danışmanlık Bürosu, 202X yılından beri Kartal’da Sigorta Hukuku, Ceza Hukuku, Aile Hukuku, İş Hukuku, Gayrimenkul ve Miras Hukuku ile Ticaret ve Sözleşmeler Hukuku alanlarında hukuki danışmanlık ve dava takibi hizmeti vermektedir.</p>
 <p>Her dosyayı ayrı bir hikâye olarak ele alır, süreci baştan sona şeffaf biçimde paylaşırız. Müvekkilimiz neyin, ne zaman ve neden yapıldığını her aşamada bilir.</p></div>
-<div class="pillars"><div><h3>Açık iletişim</h3><p>Karmaşık hukuki süreçleri sade bir dille anlatırız.</p></div><div><h3>Titiz hazırlık</h3><p>Her dosya, delilden mevzuata kadar ayrıntılı incelenir.</p></div><div><h3>Gizlilik</h3><p>Paylaştığınız bilgiler avukatlık sırrı kapsamında korunur.</p></div></div></div></section>
+</div></section>
 <section class="light"><div class="wrap"><div class="member"><div class="portrait">{PORTRAIT}</div><div class="mi"><h3>Av. Fatma Babayiğit</h3><p class="role">Kurucu Avukat</p><p>Babayiğit Hukuk ve Danışmanlık’ın kurucusu olarak dosyaları baştan sona takip eder ve müvekkillerini sürecin her aşamasında bilgilendirir.</p></div></div></div></section>
-<section class="alt"><div class="wrap"><h2>Süreç nasıl işler?</h2><p class="lead">İlk görüşmeden dosyanın sonuçlanmasına kadar izleyeceğimiz yol.</p>
+<section class="alt light"><div class="wrap"><h2>Süreç nasıl işler?</h2><p class="lead">İlk görüşmeden dosyanın sonuçlanmasına kadar izleyeceğimiz yol.</p>
 <ol class="steps"><li><h3>Ön görüşme</h3><p>Durumunuzu dinler, olası hukuki yolları ve beklentileri birlikte değerlendiririz.</p></li><li><h3>Strateji ve vekâlet</h3><p>Yol haritasını, süreyi ve ücret çerçevesini yazılı olarak netleştiririz.</p></li><li><h3>Takip ve bilgilendirme</h3><p>Dosyanın her gelişmesini sizinle düzenli olarak paylaşırız.</p></li></ol></div></section>''',
  active="hakkimizda", trail=[("Anasayfa", "/"), ("Hakkımızda", "/hakkimizda/")])
 
 # Çalışma alanları
 page("/calisma-alanlari/", "Çalışma Alanları: Ceza, Aile, İş, Gayrimenkul, Ticaret, Sigorta | " + NAME, "Ceza hukuku, aile hukuku, iş hukuku, gayrimenkul ve miras hukuku, ticaret ve sözleşmeler ile sigorta hukuku alanlarında Kartal’da hukuki danışmanlık ve dava takibi.",
  phead("Çalışma alanları", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.") +
- '<section><div class="wrap"><div class="cards c3">' + "".join(f'<a class="card" href="/calisma-alanlari/{s}/">{ico(i, "cimg", n + " illüstrasyonu")}<div class="cb"><h3>{n}</h3><p>{esc(k)}</p><span class="go">Detaylar →</span></div></a>' for s, n, i, k, *_ in AREAS) + "</div></div></section>",
+ '<section class="light"><div class="wrap">' + area_cards() + '</div></section>',
  active="calisma", trail=[("Anasayfa", "/"), ("Çalışma alanları", "/calisma-alanlari/")])
 for s, n, i, k, t, desc, blocks in AREAS:
     p = f"/calisma-alanlari/{s}/"
@@ -104,7 +104,7 @@ for s, n, i, k, t, desc, blocks in AREAS:
 # Blog
 page("/blog/", "Blog: İstanbul Anadolu Yakası Avukat Rehberi | " + NAME, "Pendik, Kartal ve İstanbul Anadolu Yakası’nın tüm ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.",
  phead("Blog", "Pendik ve İstanbul Anadolu Yakası’nın ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.") +
- '<section><div class="wrap"><div class="cards">' + "".join(f'<a class="card" href="/blog/{d["slug"]}/">{img(d)}<div class="cb"><h3>{d["name"]} Avukatlık: Hukuki Danışmanlık ve Dava Takibi</h3><p>{esc(d["desc"])}</p></div></a>' for d in DISTRICTS) +
+ '<section class="light"><div class="wrap"><div class="cards">' + "".join(f'<a class="card" href="/blog/{d["slug"]}/">{img(d)}<div class="cb"><h3>{d["name"]} Avukatlık: Hukuki Danışmanlık ve Dava Takibi</h3><p>{esc(d["desc"])}</p></div></a>' for d in DISTRICTS) +
  '</div><p class="note" style="margin-top:2rem">Bu yazılar genel bilgilendirme amaçlıdır; hukuki görüş niteliği taşımaz.</p></div></section>',
  active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/")])
 for d in DISTRICTS:
@@ -114,7 +114,7 @@ for d in DISTRICTS:
     art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t, "description": d["desc"], "datePublished": DATE, "dateModified": DATE, "inLanguage": "tr",
            "mainEntityOfPage": SITE + p, "author": {"@id": SITE + "/#firma"}, "publisher": {"@id": SITE + "/#firma"}, "image": SITE + (f"/assets/blog/{d['slug'].removesuffix('-avukat')}.jpg" if has(d) else "/assets/og.png")}
     page(p, f"{t} | Babayiğit Hukuk", d["desc"], phead(t, d["desc"], ("Tüm yazılar", "/blog/")) +
-     f'<section><div class="wrap art">{img(d).replace("lazy", "eager") if has(d) else ""}{body}{CTA}{NOTE}<div class="related"><h2>Diğer ilçeler</h2>{chips(d["slug"])}</div></div></section>',
+     f'<section class="light"><div class="wrap art">{img(d).replace("lazy", "eager") if has(d) else ""}{body}{CTA}{NOTE}<div class="related"><h2>Diğer ilçeler</h2>{chips(d["slug"])}</div></div></section>',
      active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], schema=[art])
 
 # İletişim
@@ -122,17 +122,21 @@ FORM_JS = '''<script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=this,t='Merhaba, adım '+f.ad.value.trim()+'. Hukuki konu: '+f.konu.value.trim()+'. Konu: '+f.msg.value.trim();var a=document.createElement('a');a.href='https://wa.me/%s?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
 </script>''' % WA
 page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık iletişim: {ADDR}. Telefon {TEL}, e-posta {MAIL}. Randevu için arayın veya WhatsApp’tan yazın.",
- f'''<section class="alt light"><div class="wrap"><div class="chead"><h1 class="h2">İletişim</h1>
+ f'''<section class="alt"><div class="wrap"><div class="chead"><h1 class="h2">İletişim</h1>
 <p class="lead">Formu doldurun, mesajınız WhatsApp üzerinden bize iletilsin ve size en kısa sürede dönüş yapalım.</p></div><div class="contact"><div class="info"><dl><div><dt>Telefon</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
 <div><dt>Çalışma saatleri</dt><dd>{HOURS}</dd></div><div><dt>Adres</dt><dd>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</dd></div></dl>
-<iframe class="map" width="100%" height="340" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3250.7020780946523!2d29.17479621185054!3d40.91258937124438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac5007ba2e967%3A0xeb783ee8cc6e5874!2sNursanlar%20Plaza%203!5e1!3m2!1str!2str!4v1797895257526!5m2!1str!2str"></iframe><p style="margin-top:.8rem"><a class="more" href="https://maps.app.goo.gl/Cpdb867kuLqZwo14A" rel="noopener" target="_blank">Haritalar’da aç →</a></p></div>
+<iframe class="map" width="100%" height="340" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3250.7020780946523!2d29.17479621185054!3d40.91258937124438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac5007ba2e967%3A0xeb783ee8cc6e5874!2sNursanlar%20Plaza%203!5e1!3m2!1str!2str!4v1797895257526!5m2!1str!2str"></iframe></div>
 <form class="wa" id="f"><label>Adınız soyadınız<input autocomplete="name" name="ad" required></label>
 <label>Hukuki konu<input name="konu" placeholder="Örneğin: kira, boşanma, iş kazası" required></label>
 <label class="grow">Konunuz<textarea name="msg" required></textarea></label>
-<label class="chk"><input name="onay" required type="checkbox"><span>Yazdığım bilgilerin WhatsApp üzerinden iletilmesini kabul ediyorum.</span></label>
-<button class="btn fill" type="submit">WhatsApp’ta devam et <span aria-hidden="true">↗</span></button></form></div></div></section>''',
+<label class="chk"><input name="onay" required type="checkbox"><span>Yazdığım bilgilerin WhatsApp üzerinden iletilmesini ve işlenmesini kabul ediyorum.</span></label>
+<button class="btn fill" type="submit">WhatsApp’ta devam et <span aria-hidden="true">→</span></button></form></div></div></section>''',
  active="iletisim", trail=[("Anasayfa", "/"), ("İletişim", "/iletisim/")], script=FORM_JS,
  schema=[{"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/iletisim/", "mainEntity": {"@id": SITE + "/#firma"}}])
+
+# Kurumsal sayfalar (içerik hazır olana kadar noindex taslak)
+for sl, ti in [("kvkk", "KVKK"), ("sss", "Sıkça sorulan sorular"), ("gizlilik", "Gizlilik"), ("cerezler", "Çerezler")]:
+    page(f"/{sl}/", f"{ti} | " + NAME, ti, phead(ti, "Bu sayfanın içeriği hazırlanmaktadır.") + '<section><div class="wrap art"><p>Bu sayfa yakında yayınlanacaktır. Sorularınız için <a class="more" href="/iletisim/">bize ulaşın</a>.</p></div></section>', noindex=True)
 
 page("/404.html", "Sayfa bulunamadı | " + NAME, "Aradığınız sayfa bulunamadı.",
  '<section><div class="wrap art"><h1>Sayfa bulunamadı</h1><p>Aradığınız sayfa taşınmış veya silinmiş olabilir.</p><div class="btns"><a class="btn fill" href="/">Anasayfa</a><a class="btn fill" href="/calisma-alanlari/">Çalışma alanları</a></div></div></section>', noindex=True)
