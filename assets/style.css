@@ -197,4 +197,3 @@ nav .sub.wide a{padding:.42rem 1.2rem;font-size:.92rem}
 .pill:hover,.pill:focus-visible{background:#dcbd8d;transform:translateY(-2px)}
 .cta-band .alt-c{margin:1.6rem auto 0;font-size:.95rem}.cta-band .alt-c a{color:var(--on-navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
 @media (max-width:620px){.cta-band{padding:4rem 0}.pill{padding:.9rem 1.3rem;font-size:.95rem}}
-@media (min-width:1081px){nav a[href$="/iletisim/"]{background:#af9765;color:#101826;font-weight:600;padding:.5rem 1.2rem;border:1px solid #af9765}nav a[href$="/iletisim/"]:hover,nav a[href$="/iletisim/"][aria-current="page"]{background:#c3ab7a;color:#101826;border-color:#c3ab7a}}
