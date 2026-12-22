@@ -222,3 +222,22 @@ header.top nav .sub.mega a:hover,header.top nav .sub.mega a:focus-visible{color:
 @media (max-width:980px){.lkg{grid-template-columns:repeat(2,minmax(0,1fr))}.lkg .sg:nth-child(odd){border-left:0;padding-left:0}.lkg .sg b{min-height:0}}
 @media (max-width:560px){.lkg{grid-template-columns:1fr}.lkg .sg{border-left:0;padding:.4rem 0 1rem}}
 .f-bottom>span b{font-weight:600;color:var(--on-navy)}
+body:has(.e404) header.top nav,body:has(.e404) header.top .nb,body:has(.e404) footer,body:has(.e404) .fab{display:none}
+.e404{display:flex;align-items:center;min-height:calc(100vh - 110px);text-align:center;border-bottom:1px solid var(--line);padding:3rem 0}
+.e404 .wrap{width:100%}
+.e404 .code{margin:0;font-size:clamp(6rem,18vw,10rem);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--gold-soft)}
+.e404 h1{margin:1rem 0 .8rem;font-size:clamp(1.6rem,4vw,2.2rem)}
+.e404 p{color:var(--muted)}
+.e404 .btns{justify-content:center;margin-top:1.6rem}
+.e404 .btn{width:auto;margin:0;border-radius:999px}
+.e404 .btn.line{background:transparent;color:var(--on-navy);border-color:var(--on-navy)}
+.e404 .btn.line:hover{background:rgba(233,230,223,.1)}
+.e404 .ln{display:flex;flex-wrap:wrap;justify-content:center;gap:1.3rem;margin-top:1.8rem}
+.e404 .ln a{color:var(--on-navy);text-decoration:none;border-bottom:1px solid var(--line);font-size:.9rem}
+/* Açık tema: yalnızca sayfa içeriği. Header, hero, sayfa başlığı bandı ve footer koyu kalır */
+main>:where(:not(.hero,.page-head,.e404)){--navy-2:#fff;--gold:#8a6a2f;--bg:#fff;--bg-2:#f3f4f6;--ink:#18202f;--muted:#5a6272;--line:#d9dce3;--on-navy:#18202f;--on-navy-muted:#5a6272;color-scheme:light;background:var(--bg);color:var(--ink)}
+main>:not(.hero,.page-head,.e404) :is(form.wa label,.back){color:var(--gold)}
+main form.wa{border-color:var(--line);box-shadow:0 10px 30px rgba(16,24,38,.08)}
+main form.wa input:not([type=checkbox]),main form.wa textarea{background:#fff;border-color:#c4c9d2}
+main form.wf input[type=date]{color-scheme:light}
+main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-color:var(--gold-soft)}
