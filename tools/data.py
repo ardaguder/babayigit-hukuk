@@ -77,6 +77,8 @@ DISTRICTS = [
  D("adalar-avukat","Adalar","i-sehir","Adalar’da yazlık mülkiyeti, kira ve miras konularında vekâletname ile uzaktan hukuki danışmanlık ve dava takibi.",
    "Adalar’da yazlık ev sahipleri ve kiracılar için mülkiyet ve kira konuları önemlidir.",
    [("Vekâletname ile takip","Adaya gidip gelmek zor olduğunda noterden verilecek vekâletname ile dava ve işlemler müvekkil adına yürütülebilir."),("Miras ve kira","Ada evlerinin paylaşımı ve kiralanmasında sözleşme ve tapu belgelerinin düzgün hazırlanması gerekir.")]),
+ D("istanbul-avrupa-avukat","İstanbul Avrupa","i-sehir","İstanbul Avrupa Yakası’nın tüm ilçelerinde sigorta, ceza, aile, iş, gayrimenkul ve ticaret hukuku alanlarında danışmanlık ve dava takibi.",
+   None,[])
 ]
 
 # Hizmet sayfası: giriş cümlesi, süreç adımları, görüşmeye getirilecek belgeler

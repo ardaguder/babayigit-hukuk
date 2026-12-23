@@ -56,7 +56,7 @@ textarea{min-height:130px;resize:vertical}
 form .btn{justify-self:start;cursor:pointer;font-family:inherit;font-size:1rem}
 form.wa{background:var(--navy-2);padding:2rem;border:1px solid rgba(179,139,74,.28);gap:1.4rem}
 form.wa label{color:var(--gold-soft);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-form.wa input:not([type=checkbox]),form.wa textarea{background:#0c1423;color:var(--on-navy);border:1px solid rgba(233,230,223,.22);padding:.9rem 1rem;font:400 1rem var(--sans);letter-spacing:0;text-transform:none;width:100%;border-radius:2px}
+form.wa input:not([type=checkbox]),.wa select,form.wa textarea{background:#0c1423;color:var(--on-navy);border:1px solid rgba(233,230,223,.22);padding:.9rem 1rem;font:400 1rem var(--sans);letter-spacing:0;text-transform:none;width:100%;border-radius:2px}
 form.wa textarea{min-height:150px}
 form.wa .chk{display:flex;align-items:flex-start;gap:.7rem;text-transform:none;letter-spacing:0;font-weight:400;font-size:.9rem;color:var(--on-navy-muted)}
 form.wa .chk input{width:20px;height:20px;flex:none;margin-top:.1rem;accent-color:var(--gold)}
@@ -160,7 +160,7 @@ html{-webkit-text-size-adjust:100%}
 }
 .card img[src*="/areas/"],.art>img[src*="/areas/"]{aspect-ratio:2/1}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mtrack{display:flex;gap:1.4rem;width:max-content;padding:.4rem 0;animation:marq 70s linear infinite}
+.mtrack{display:flex;gap:1.4rem;width:max-content;padding:.4rem 0;animation:marq 105s linear infinite}
 .marq:hover .mtrack,.marq:focus-within .mtrack{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(calc(-50% - .7rem))}}
 .mcard{display:block;flex:none;width:280px;text-decoration:none;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,transform .2s}
@@ -238,7 +238,7 @@ body:has(.e404) header.top nav,body:has(.e404) header.top .nb,body:has(.e404) .f
 main>:where(:not(.hero,.page-head,.e404)){--navy-2:#fff;--gold:#8a6a2f;--bg:#fff;--bg-2:#f8f7f5;--ink:#18202f;--muted:#5a6272;--line:#d9dce3;--on-navy:#18202f;--on-navy-muted:#5a6272;color-scheme:light;background:var(--bg);color:var(--ink)}
 main>:not(.hero,.page-head,.e404) :is(form.wa label,.back){color:var(--gold)}
 main form.wa{border-color:var(--line);box-shadow:0 10px 30px rgba(16,24,38,.08)}
-main form.wa input:not([type=checkbox]),main form.wa textarea{background:#fff;border-color:#c4c9d2}
+main form.wa input:not([type=checkbox]),.wa select,main form.wa textarea{background:#fff;border-color:#c4c9d2}
 main form.wf input[type=date]{color-scheme:light}
 main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-color:var(--gold-soft)}
 .portrait,.card,.mcard,.art>.cimg{border-radius:18px}
@@ -316,4 +316,8 @@ main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-c
 .toc-m{display:none}
 .art-side{position:static}
 @media (max-width:900px){.toc-m{display:block}.art-side .toc{display:none}}
-.art-side [aria-label="Benzer yazılar"]{background:var(--bg-2)}
+.art-side [aria-label="Benzer yazılar"],.art-side [aria-label="Diğer ilçeler"]{background:var(--bg-2)}
+.art-body .rel{font-size:.92rem;color:var(--muted)}
+.art-body h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
+.light.ilce{background:#edeae3}.ilce .card{background:#fff}
+.calc-img{display:block;width:100%;max-width:760px;height:auto;border-radius:18px;margin:0 0 1.6rem}.card>img.cimg{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
