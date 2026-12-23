@@ -71,6 +71,8 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">
 <link rel="canonical" href="{SITE}{path}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#111b2e">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">
@@ -126,7 +128,7 @@ STEPS = [("Ön görüşme", "Durumunuzu dinler, olası hukuki yolları ve riskle
 calc_cards = "".join(f'<a href="/hesaplamalar/{sl}/">{n}</a>' for sl, n, _, _ in CALCS)
 steps_row = '<ol class="srow">' + "".join(f'<li class="rv"><h3>{h}</h3><p>{b}</p></li>' for h, b in STEPS) + '</ol>'
 
-page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da sigorta, ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
+page("/", NAME + " - Sigorta, Ceza, Aile, İş ve Gayrimenkul Hukuku", "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da sigorta, ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
  f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınız için<br><em>doğru adım.</em></h1>
 <p>Dosyanızı dinliyor, seçeneklerinizi açıkça anlatıyor ve süreci baştan sona takip ediyoruz.</p></div></div></div></div>
 <section class="light"><div class="wrap">{head_row("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.", "/calisma-alanlari/", "Tüm hizmetler")}

@@ -334,3 +334,4 @@ main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-c
 @media (max-width:620px){.f-brand p:not(.f-addr) br{display:none}}
 @media (min-width:601px) and (max-width:860px){.abs{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
 @media (pointer:coarse) and (min-width:1081px){header.top nav>a,header.top nav .dd>a,header.top nav .dd>.dl{padding-top:.55rem;padding-bottom:.55rem}}
+.absf .portrait,.absf figcaption{margin-left:auto;margin-right:auto}
