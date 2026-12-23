@@ -3,6 +3,7 @@ import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from data import *
+from articles import ARTICLES
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/babayigit-hukuk"  # github.io proje adresi önizlemesi; alan adına geçince "" yap ve yeniden derle
@@ -130,7 +131,7 @@ page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanl�
 <section class="alt light"><div class="wrap"><div class="abs rv"><div><h2>Hakkımızda</h2><p>Kartal’daki büromuzda sigorta, ceza, aile, iş, gayrimenkul ve ticaret hukuku alanlarında danışmanlık veriyor ve dava takibi yapıyoruz.</p>
 <ul class="ticks"><li>Anlaşılır dil, açık bilgilendirme</li><li>Ücret ve süreç baştan yazılı</li><li>Bilgileriniz avukatlık sırrı kapsamında</li></ul>
 <a class="more" href="/hakkimizda/">Bizi tanıyın →</a></div>{ABS_FIG}</div></div></section>
-<section><div class="wrap">{head_row("Blog", "Anadolu Yakası’nın ilçelerine özel kısa hukuk rehberleri.", "/blog/", "Tüm yazılar")}</div>{marquee()}</section>
+<section><div class="wrap">{head_row("Blog ve Makaleler", "Anadolu Yakası’nın ilçelerine özel kısa hukuk rehberleri.", "/blog/", "Tüm yazılar")}</div>{marquee()}</section>
 ''', script=RV_JS, active="anasayfa")
 
 # Hakkımızda
@@ -161,7 +162,7 @@ def service_page(p, s, t, desc, konular):
      + '<div class="svc-docs rv"><h2>Görüşmeye neler getirmelisiniz?</h2><ul>' + "".join(f'<li>{x}</li>' for x in belgeler) + '</ul><p>Başvuru süreleri sınırlıdır. Belgeleriniz eksik olsa da beklemeden bize ulaşın.</p></div>'
      + NOTE + '</div><aside class="svc-side">'
      + f'<nav class="svc-other" aria-label="Diğer hizmetler"><h2>Diğer hizmetler</h2>{digerleri}</nav>'
-     + '<nav class="svc-other" aria-label="Blog"><h2>Blog</h2>' + "".join(f'<a href="/blog/{d["slug"]}/">{d["name"]} Avukat<span aria-hidden="true">→</span></a>' for d in DISTRICTS[:5])
+     + '<nav class="svc-other" aria-label="Blog ve Makaleler"><h2>Blog ve Makaleler</h2>' + "".join(f'<a href="/blog/{d["slug"]}/">{d["name"]} Avukat<span aria-hidden="true">→</span></a>' for d in DISTRICTS[:5])
      + '<a href="/blog/">Tüm yazılar<span aria-hidden="true">→</span></a></nav></aside></div></section>')
     page(p, f"{t} | Babayiğit Hukuk", desc, phead(t, desc, ("Hizmetlerimiz", "/calisma-alanlari/")) + body, active="calisma",
          trail=[("Anasayfa", "/"), ("Hizmetlerimiz", "/calisma-alanlari/"), (t, p)], script=RV_JS)
@@ -170,9 +171,13 @@ for s, n, i, k, t, desc, blocks in AREAS:
     service_page(f"/calisma-alanlari/{s}/", s, t, desc, blocks)
 
 # Blog
+def mimg(slug, area, alt, lz):
+    if not (ROOT / "assets" / "makale" / f"{slug}.jpg").exists(): return aimg(area, alt, lz)
+    return f'<img alt="{alt}" class="cimg" decoding="async" width="1200" height="600" loading="{lz}" src="/assets/makale/{slug}.jpg">'
 page("/blog/", "Blog: Anadolu Yakası Avukat Rehberi | " + NAME, "Pendik, Kartal ve İstanbul Anadolu Yakası’nın tüm ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.",
- phead("Blog", "Pendik ve İstanbul Anadolu Yakası’nın ilçelerinde hukuki süreçler hakkında kısa ve anlaşılır rehberler.") +
- '<section><div class="wrap"><div class="bgrid">' + "".join(f'<a class="card rv{" feat" if x == 0 else ""}" href="/blog/{d["slug"]}/">{img(d)}<div class="cb"><h3>{d["name"]} Avukat</h3><p>{esc(d["desc"])}</p><span class="go">Yazıyı oku →</span></div></a>' for x, d in enumerate(DISTRICTS)) +
+ phead("Blog ve Makaleler", "Sık karşılaşılan hukuki konularda kısa makaleler ve ilçe rehberleri.") +
+ '<section><div class="wrap"><h2 class="rv">Makaleler</h2><div class="bgrid" style="margin-top:1.6rem">' + "".join(f'<a class="card rv" href="/blog/{x[0]}/">{mimg(x[0], x[1], x[2], "lazy")}<div class="cb"><h3>{x[2]}</h3><p>{x[3]}</p><span class="go">Yazıyı oku →</span></div></a>' for x in ARTICLES) +
+ '</div></div></section><section class="light"><div class="wrap"><h2 class="rv">İlçe rehberleri</h2><div class="bgrid" style="margin-top:1.6rem">' + "".join(f'<a class="card rv" href="/blog/{d["slug"]}/">{img(d)}<div class="cb"><h3>{d["name"]} Avukat</h3><p>{esc(d["desc"])}</p><span class="go">Yazıyı oku →</span></div></a>' for d in DISTRICTS) +
  '</div><p class="note" style="margin-top:2rem">Bu yazılar genel bilgilendirme amaçlıdır; hukuki görüş niteliği taşımaz.</p></div></section>',
  active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/")], script=RV_JS)
 for d in DISTRICTS:
@@ -185,6 +190,19 @@ for d in DISTRICTS:
      '<section><div class="wrap svc"><div class="svc-main art-body">' + (f'<div class="rv">{img(d).replace("lazy", "eager")}</div>' if has(d) else "") + body + NOTE + '</div><aside class="svc-side">'
      + sidebox("Diğer ilçeler", [(f'{x["name"]} Avukat', f'/blog/{x["slug"]}/') for x in DISTRICTS if x is not d][:5] + [("Tüm yazılar", "/blog/")])
      + sidebox("Hizmetlerimiz", [(x[1], f"/calisma-alanlari/{x[0]}/") for x in AREAS]) + '</aside></div></section>',
+     active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], script=RV_JS, schema=[art])
+
+for slug, area, t, desc, lead, blocks in ARTICLES:
+    p = f"/blog/{slug}/"; aname = next(x[1] for x in AREAS if x[0] == area)
+    toc = '<nav class="toc" aria-label="İçindekiler"><strong>İçindekiler</strong><ol>' + "".join(f'<li><a href="#b{i}">{h}</a></li>' for i, (h, _) in enumerate(blocks, 1)) + '</ol></nav>'
+    para = lambda x: "<ul>" + "".join(f"<li>{v}</li>" for v in x) + "</ul>" if isinstance(x, list) else "".join(f"<p>{v}</p>" for v in x.split("\n\n"))
+    body = f'<p class="svc-lead">{lead}</p>' + toc.replace('class="toc"', 'class="toc toc-m"') + "".join(f'<h2 id="b{i}">{h}</h2>{para(x)}' for i, (h, x) in enumerate(blocks, 1))
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t, "description": desc, "datePublished": DATE, "dateModified": DATE, "inLanguage": "tr",
+           "mainEntityOfPage": SITE + p, "author": {"@id": SITE + "/#firma"}, "publisher": {"@id": SITE + "/#firma"}, "image": SITE + (f"/assets/makale/{slug}.jpg" if (ROOT / "assets" / "makale" / f"{slug}.jpg").exists() else "/assets/og.png")}
+    page(p, f"{t} | Babayiğit Hukuk", desc, phead(t, desc, ("Tüm yazılar", "/blog/")) +
+     '<section><div class="wrap svc"><div class="svc-main art-body"><div class="rv">' + mimg(slug, area, t, "eager") + "</div>" + body + NOTE + '</div><aside class="svc-side art-side">' + toc
+     + sidebox("Benzer yazılar", [(x[2], f"/blog/{x[0]}/") for x in ARTICLES if x[1] == area and x[0] != slug] + [("Tüm yazılar", "/blog/")])
+     + sidebox("İlgili hizmet", [(aname, f"/calisma-alanlari/{area}/")]) + '</aside></div></section>',
      active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], script=RV_JS, schema=[art])
 
 # İletişim
