@@ -1,7 +1,8 @@
 # Hesaplama araçları. Oran/tutar değişince: TAVAN, faiz dönemleri (ORAN) ve harç sabitleri güncellenir.
 def _n(name, label, hint="", req=True, step="0.01", val=""):
     h = f'<span class="hint">{hint}</span>' if hint else ""
-    return f'<label>{label}<input type="number" name="{name}" min="0" step="{step}" inputmode="decimal"{" required" if req else ""}{f" value={val!r}" if val else ""}>{h}</label>'
+    kind = 'type="text" data-tl autocomplete="off"' if name in ("brut", "tavan", "ana", "deger") else f'type="number" min="0" step="{step}"'
+    return f'<label>{label}<input {kind} name="{name}" inputmode="decimal"{" required" if req else ""}{f" value={val!r}" if val else ""}>{h}</label>'
 def _d(name, label, req=True):
     return f'<label>{label}<input type="date" name="{name}"{" required" if req else ""}></label>'
 def _s(name, label, opts):
@@ -77,7 +78,14 @@ var C={
  return[rows.concat([['Toplam faiz',tl(top)],['Ana para + faiz',tl(ana+top)]]),'']},
 'dava-harci':function(v){var d=+v.deger,bv=+v.mah,karar=Math.max(d*0.06831,732),pesin=d*0.06831/4;
  return[[['Başvurma harcı',tl(bv)],['Peşin nispi harç (1/4)',tl(pesin)],['Toplam nispi karar harcı',tl(karar)],['Karar sonunda kalan harç',tl(karar-pesin)],['Dava açarken ödenecek harç',tl(bv+pesin)]],'']}};
-f.addEventListener('submit',function(e){e.preventDefault();var o=C[f.dataset.calc](Object.fromEntries(new FormData(f)));r.hidden=false;
+// tutarlar yazılırken 1.234.567,89 biçiminde ayrılır
+var bicim=function(s){var p=s.replace(/[^\d,]/g,'').split(','),t=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return p.length>1?t+','+p.slice(1).join('').slice(0,2):t};
+f.addEventListener('input',function(e){var i=e.target;if(!i.hasAttribute('data-tl'))return;var v=i.value,c=i.selectionStart;
+ if(e.data==='.')v=v.slice(0,c-1)+','+v.slice(c);else if(/^\d+\.\d{1,2}$/.test(v)&&e.inputType==='insertFromPaste')v=v.replace('.',',');
+ var n=v.slice(0,c).replace(/[^\d,]/g,'').length;i.value=bicim(v);
+ for(c=0;n>0&&c<i.value.length;c++)if(i.value[c]!=='.')n--;i.setSelectionRange(c,c)});
+f.addEventListener('submit',function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));
+ f.querySelectorAll('[data-tl]').forEach(function(i){d[i.name]=i.value.replace(/\./g,'').replace(',','.')});var o=C[f.dataset.calc](d);r.hidden=false;
  if(typeof o==='string'){r.innerHTML='<p>'+o+'</p>';return}
  r.innerHTML='<dl>'+o[0].map(function(x,i){return'<div'+(i===o[0].length-1?' class="tot"':'')+'><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl><p>'+o[1]+'</p>'});
 })();
