@@ -25,8 +25,8 @@ emb = lambda w, h: f'<svg aria-hidden="true" class="emb" height="{h}" viewBox="0
 NAV = [("anasayfa", "Anasayfa", "/"), ("hakkimizda", "Hakkımızda", "/hakkimizda/"), ("calisma", "Hizmetlerimiz", "/calisma-alanlari/"), ("hesaplama", "Hesaplamalar", "/hesaplamalar/"), ("baglantilar", "Bağlantılar", "/baglantilar/"), ("blog", "Blog", "/blog/"), ("iletisim", "İletişim", "/iletisim/")]
 CALCS = [c[:4] for c in CALC]
 LINK_GROUPS = [
- ("Yargı ve Adalet Kurumları", [("T.C. Adalet Bakanlığı", "https://www.adalet.gov.tr"), ("UYAP Vatandaş Portalı", "https://vatandas.uyap.gov.tr"), ("Anayasa Mahkemesi", "https://www.anayasa.gov.tr"), ("Yargıtay Başkanlığı", "https://www.yargitay.gov.tr"), ("Danıştay Başkanlığı", "https://www.danistay.gov.tr"), ("Uyuşmazlık Mahkemesi", "https://www.uyusmazlik.gov.tr")]),
- ("Meslek Örgütleri", [("Türkiye Barolar Birliği (TBB)", "https://www.barobirlik.org.tr"), ("İstanbul Barosu", "https://www.istanbulbarosu.org.tr")]),
+ ("Yargı ve Adalet Kurumları", [("T.C. Adalet Bakanlığı", "https://www.adalet.gov.tr"), ("Anayasa Mahkemesi", "https://www.anayasa.gov.tr"), ("Yargıtay Başkanlığı", "https://www.yargitay.gov.tr"), ("Danıştay Başkanlığı", "https://www.danistay.gov.tr"), ("Uyuşmazlık Mahkemesi", "https://www.uyusmazlik.gov.tr"), ("UYAP Vatandaş Portalı", "https://vatandas.uyap.gov.tr")]),
+ ("Meslek Örgütleri", [("Türkiye Barolar Birliği", "https://www.barobirlik.org.tr"), ("İstanbul Barosu", "https://www.istanbulbarosu.org.tr")]),
  ("Mevzuat ve Resmî Yayınlar", [("Mevzuat Bilgi Sistemi", "https://www.mevzuat.gov.tr"), ("T.C. Resmî Gazete", "https://www.resmigazete.gov.tr"), ("e-Devlet Kapısı", "https://www.turkiye.gov.tr")]),
  ("Alternatif Çözüm ve Tahkim", [("Sigorta Tahkim Komisyonu", "https://www.sigortatahkim.org"), ("Tüketici Hakem Heyeti Başvurusu", "https://ticaret.gov.tr/tuketici/tuketici-hakem-heyetleri"), ("Arabuluculuk Daire Başkanlığı", "https://adb.adalet.gov.tr"), ("Kişisel Verileri Koruma Kurumu (KVKK)", "https://www.kvkk.gov.tr"), ("Kamu Denetçiliği Kurumu (Ombudsmanlık)", "https://www.ombudsman.gov.tr")]),
 ]
