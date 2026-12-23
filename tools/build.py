@@ -155,7 +155,7 @@ page("/hakkimizda/", "Hakkımızda | " + NAME, "Babayiğit Hukuk ve Danışmanl�
  active="hakkimizda", trail=[("Anasayfa", "/"), ("Hakkımızda", "/hakkimizda/")], script=RV_JS)
 
 # Hizmetlerimiz
-page("/calisma-alanlari/", "Çalışma Alanları: Sigorta, Ceza, Aile, İş | " + NAME, "Ceza hukuku, aile hukuku, iş hukuku, gayrimenkul ve miras hukuku, ticaret ve sözleşmeler ile sigorta hukuku alanlarında Kartal’da hukuki danışmanlık ve dava takibi.",
+page("/calisma-alanlari/", "Çalışma Alanları: Sigorta, Ceza, Aile, İş | " + NAME, "Ceza hukuku, aile ve miras hukuku, iş ve sosyal güvenlik hukuku, gayrimenkul ve miras hukuku, ticaret ve sözleşme hukuku ile sigorta hukuku alanlarında Kartal’da hukuki danışmanlık ve dava takibi.",
  phead("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.") +
  '<section class="light"><div class="wrap">' + area_cards() + '</div></section>',
  active="calisma", trail=[("Anasayfa", "/"), ("Hizmetlerimiz", "/calisma-alanlari/")])
@@ -288,11 +288,11 @@ def _klogo(n, u):
     f = next(v for k, v in KURUM.items() if k in n)
     return f'<img alt="" height="40" loading="lazy" src="/assets/kurum/{f}.png" width="40">'
 
-page("/baglantilar/", "Faydalı Bağlantılar | " + NAME, "Yargı kurumları, meslek örgütleri, mevzuat ve alternatif çözüm kurumlarının resmî internet sitelerine bağlantılar.", phead("Bağlantılar", "Hukuki işlemlerinizde sık başvurulan resmî kurumların internet siteleri.") + '<section class="light"><div class="wrap"><div class="lkg">' + "".join(f'<div class="sg"><b>{g}</b>' + "".join(f'<a href="{u}" rel="noopener" target="_blank">{_klogo(n, u)}<span>{n}</span></a>' for n, u in it) + '</div>' for g, it in LINK_GROUPS) + '</div><p class="note">Bu siteler ilgili kurumlara aittir; içeriklerinden büromuz sorumlu değildir.</p></div></section>', active="baglantilar", trail=[("Anasayfa", "/"), ("Bağlantılar", "/baglantilar/")])
+page("/baglantilar/", "Faydalı Bağlantılar | " + NAME, "Yargı kurumları, meslek örgütleri, mevzuat ve alternatif çözüm kurumlarının resmî internet sitelerine bağlantılar.", phead("Bağlantılar", "Hukuki işlemlerinizde sık başvurulan resmî kurumların internet siteleri.") + '<section class="light"><div class="wrap"><div class="lkg">' + "".join(f'<div class="sg"><b>{g}</b>' + "".join(f'<a href="{u}" rel="noopener" target="_blank">{_klogo(n, u)}<span>{n}</span></a>' for n, u in it) + '</div>' for g, it in LINK_GROUPS) + '</div></div></section>', active="baglantilar", trail=[("Anasayfa", "/"), ("Bağlantılar", "/baglantilar/")])
 
 _FAQ = [
  ("Randevuyu nasıl alabilirim?", f"Bizi {TEL} numaralı telefondan arayabilir, WhatsApp’tan yazabilir, {MAIL} adresine e-posta gönderebilir veya İletişim sayfasındaki formu kullanabilirsiniz. Çalışma saatlerimiz: {HOURS}."),
- ("Hangi alanlarda hizmet veriyorsunuz?", "Sigorta hukuku, ceza hukuku, aile hukuku, iş hukuku, gayrimenkul ve miras hukuku ile ticaret ve sözleşmeler hukuku alanlarında hukuki danışmanlık ve dava takibi hizmeti veriyoruz."),
+ ("Hangi alanlarda hizmet veriyorsunuz?", "Sigorta hukuku, ceza hukuku, aile ve miras hukuku, iş ve sosyal güvenlik hukuku, gayrimenkul ve miras hukuku ile ticaret ve sözleşme hukuku alanlarında hukuki danışmanlık ve dava takibi hizmeti veriyoruz."),
  ("Hangi bölgelerde hizmet veriyorsunuz?", "Büromuz Kartal’dadır. Başta Kartal, Pendik, Maltepe, Kadıköy, Ataşehir, Ümraniye, Üsküdar ve Tuzla olmak üzere İstanbul Anadolu Yakası’ndaki müvekkillere hizmet veriyoruz."),
  ("İlk görüşmeye hangi belgelerle gelmeliyim?", "Kimliğiniz, konuyla ilgili sözleşme, yazışma, tebligat, dilekçe, karar veya rapor gibi elinizdeki tüm belgelerin birer kopyası yeterlidir. Belgeleriniz eksikse de görüşmeye gelebilirsiniz; hangi belgelerin temin edileceğini birlikte belirleriz."),
  ("Hukuki süreç nasıl işler?", "Önce durumunuzu dinler ve belgeleri inceleriz. Ardından olası yolları, riskleri ve tahmini süreci açıkça anlatır, birlikte karar veririz. Karar verildikten sonra gerekli başvuru, dava veya savunma hazırlanır ve süreç boyunca sizi bilgilendiririz."),
