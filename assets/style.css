@@ -115,7 +115,7 @@ footer{background:var(--navy);color:var(--on-navy-muted);font-size:.95rem}
 .mi h3{font-size:1.6rem;margin-bottom:.3rem}.mi .role{color:var(--gold);font-weight:600;margin:0 0 1rem}
 .mi .btns{margin-top:1.5rem}
 @media (max-width:700px){.member{grid-template-columns:1fr;gap:1.5rem}.portrait{max-width:300px}}
-.mapw{padding:.9rem}.map{display:block;width:100%;height:450px;border:0;filter:grayscale(1) brightness(.85) contrast(1.45)}
+.mapw{padding:.9rem}.map{display:block;width:100%;height:450px;border:0;filter:grayscale(1)}
 form.wa{grid-template-rows:auto auto 1fr auto auto}form.wa .grow{display:flex;flex-direction:column}form.wa .grow textarea{flex:1;min-height:150px}
 @media (max-width:860px){form.wa{grid-template-rows:none}}
 .info>p:last-child{margin-bottom:0}
@@ -337,5 +337,3 @@ main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-c
 .absf .portrait,.absf figcaption{margin-left:auto;margin-right:auto}
 .f-brand .f-addr svg{box-sizing:border-box;width:46px;height:46px;padding:12px;border:1px solid rgba(233,230,223,.22);border-radius:50%;color:var(--on-navy);position:static;margin:0;transform:none}
 @media (max-width:620px){.f-cols .f-col.soc{grid-column:1/-1;flex-direction:row;justify-content:center;gap:1rem;margin-top:.5rem}.f-top{padding-bottom:1.5rem}}
-/* Harita logo altınında: dış gömülü harita boyanamadığı için üstüne renk katmanı */
-.mapw{position:relative}.mapw::after{content:"";position:absolute;inset:.9rem;background:#af9765;mix-blend-mode:multiply;opacity:.75;pointer-events:none;border-radius:inherit}
