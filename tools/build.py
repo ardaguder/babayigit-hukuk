@@ -251,7 +251,7 @@ page("/hesaplamalar/", "Hesaplamalar: Tazminat, Alacak, Faiz ve Harç | " + NAME
  active="hesaplama", trail=[("Anasayfa", "/"), ("Hesaplamalar", "/hesaplamalar/")])
 for c in CALC:
     sl, n, ic, d = c[:4]
-    page(f"/hesaplamalar/{sl}/", f"{n} hesaplama | " + NAME, d, phead(f"{n} hesaplama", d, ("Hesaplamalar", "/hesaplamalar/")) + f'<section class="light"><div class="wrap"><img class="calc-img" alt="{n}" height="600" src="/assets/hesaplama/{sl}.jpg" width="1200">' + calc_tool(c) + '</div></section>',
+    page(f"/hesaplamalar/{sl}/", f"{n} hesaplama | " + NAME, d, phead(f"{n} hesaplama", d, ("Hesaplamalar", "/hesaplamalar/")) + f'<section class="light"><div class="wrap svc"><div><img class="calc-img" alt="{n}" height="600" src="/assets/hesaplama/{sl}.jpg" width="1200">' + calc_tool(c) + '</div><aside class="svc-side art-side">' + sidebox("Hızlı hesaplama", [(x[1], f"/hesaplamalar/{x[0]}/") for x in CALCS]).replace(f'href="/hesaplamalar/{sl}/"', f'href="/hesaplamalar/{sl}/" aria-current="page"') + sidebox("Hizmetlerimiz", [(x[1], f"/calisma-alanlari/{x[0]}/") for x in AREAS]) + '</aside></div></section>',
      active="hesaplama", script=CALC_JS, trail=[("Anasayfa", "/"), ("Hesaplamalar", "/hesaplamalar/"), (n, f"/hesaplamalar/{sl}/")])
 
 # Kurumsal sayfalar
