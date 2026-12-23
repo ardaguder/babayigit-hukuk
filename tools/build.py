@@ -13,7 +13,7 @@ urls = []
 esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "</script>"
 ORG = {"@context": "https://schema.org", "@type": ["LegalService", "Attorney"], "@id": SITE + "/#firma", "name": NAME, "url": SITE + "/",
-       "telephone": "+90 551 244 34 35", "email": MAIL, "image": SITE + "/assets/og.png", "logo": SITE + "/assets/favicon.svg",
+       "telephone": "+90 551 244 34 35", "email": MAIL, "image": SITE + "/assets/og.png", "logo": SITE + "/assets/apple-touch-icon.png",
        "address": {"@type": "PostalAddress", "streetAddress": "Cevizli Mah. Nursanlar Plaza-3 No: 52", "addressLocality": "Kartal", "addressRegion": "İstanbul", "addressCountry": "TR"},
        "openingHours": ["Mo-Fr 09:00-18:00", "Sa 10:00-17:00"], "areaServed": [{"@type": "AdministrativeArea", "name": d["name"] + ", İstanbul"} for d in DISTRICTS if d["slug"] != "istanbul-avrupa-avukat"] + [{"@type": "AdministrativeArea", "name": "İstanbul Avrupa Yakası"}],
        "knowsAbout": [a[1] for a in AREAS]}
@@ -71,10 +71,9 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(meta)}">
 <link rel="canonical" href="{SITE}{path}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#111b2e">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/assets/favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,500;1,500&amp;family=Inter:wght@300&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -325,5 +324,4 @@ pr = lambda u: "1.0" if u == "/" else ("0.8" if u.count("/") <= 2 else "0.7")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{pr(u)}</priority></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 (ROOT / "CNAME").write_text("babayigithukuk.com.tr\n") if not BASE else None; (ROOT / ".nojekyll").write_text("")
-(ROOT / "assets" / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#111b2e"/><text x="20" y="29" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#b38b4a">B</text></svg>')
 print(len(urls), "indexed pages")
