@@ -55,6 +55,8 @@ SOC = (
 def page(path, title, desc, body, active="", trail=None, schema=None, script="", noindex=False):
     if len(title) > 65 and title.endswith(" | " + NAME): title = title[:-len(NAME)] + "Babayiğit Hukuk"  # arama sonucunda kesilmesin
     if not noindex: urls.append(path)
+    meta = desc if len(desc) >= 70 or noindex else desc + " Babayiğit Hukuk, Kartal / İstanbul."
+    og = next((x["image"] for x in schema or [] if "image" in x), SITE + "/assets/og.png")
     def _a(k, n, u): return f'<a href="{u}"{" aria-current=page" if k == active else ""}>{n}</a>'
     sublink = lambda sn, su: f'<a href="{su}"' + (' target="_blank" rel="noopener"' if su.startswith("http") else "") + f'>{sn}</a>'
     head = lambda k, n, u: f'<button type="button" class="dl" aria-haspopup="true" aria-expanded="false">{n}</button>' if u is None else _a(k, n, u) + f'<button type="button" class="st" aria-expanded="false" aria-label="{n} alt menüsü"></button>'
@@ -67,10 +69,11 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
     robots = "noindex" if noindex else "index,follow,max-image-preview:large"
     html = f'''<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<title>{esc(title)}</title><meta name="description" content="{esc(meta)}">
 <link rel="canonical" href="{SITE}{path}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#111b2e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(meta)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,500;1,500&amp;family=Inter:wght@300&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSSV}">{"".join(ld(s) for s in sch)}</head><body>
@@ -87,6 +90,8 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
     html = re.sub(r'(href|src)="/(?!/)', rf'\1="{BASE}/', html) if BASE else html
     out = ROOT / "404.html" if path == "/404.html" else ROOT / path.lstrip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
+
+def faq_ld(pairs): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": re.sub(r"<[^>]+>", "", q), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).strip()}} for q, a in pairs]}
 
 def phead(h1, p, back=None):
     b = f'<a class="back" href="{back[1]}">← {back[0]}</a>' if back else ""
@@ -201,7 +206,7 @@ for d in DISTRICTS:
      '<section><div class="wrap svc"><div class="svc-main art-body">' + (f'<div class="rv">{img(d).replace("lazy", "eager")}</div>' if has(d) else "") + body + NOTE + '</div><aside class="svc-side art-side">' + toc
      + sidebox("Diğer ilçeler", [(f'{x["name"]} Avukat', f'/blog/{x["slug"]}/') for x in DISTRICTS if x is not d][:5] + [("Tüm yazılar", "/blog/")])
      + sidebox("Hizmetlerimiz", [(x[1], f"/calisma-alanlari/{x[0]}/") for x in AREAS]) + '</aside></div></section>',
-     active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], script=RV_JS, schema=[art])
+     active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], script=RV_JS, schema=[art, faq_ld(faq)])
 
 for slug, area, t, desc, lead, blocks in ARTICLES:
     p = f"/blog/{slug}/"; aname = next(x[1] for x in AREAS if x[0] == area)
@@ -214,13 +219,13 @@ for slug, area, t, desc, lead, blocks in ARTICLES:
      '<section><div class="wrap svc"><div class="svc-main art-body"><div class="rv">' + mimg(slug, area, t, "eager") + "</div>" + body + NOTE + '</div><aside class="svc-side art-side">' + toc
      + sidebox("Benzer yazılar", [(x[2], f"/blog/{x[0]}/") for x in ARTICLES if x[1] == area and x[0] != slug] + [("Tüm yazılar", "/blog/")])
      + sidebox("İlgili hizmet", [(aname, f"/calisma-alanlari/{area}/")]) + '</aside></div></section>',
-     active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], script=RV_JS, schema=[art])
+     active="blog", trail=[("Anasayfa", "/"), ("Blog", "/blog/"), (t, p)], script=RV_JS, schema=[art] + [faq_ld([x.split("</strong>", 1) for x in xs]) for h, xs in blocks if h == "Sık sorulan sorular"])
 
 # İletişim
 FORM_JS = '''<script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=this,t='Merhaba, adım '+f.ad.value.trim()+'. Hukuki konu: '+f.konu.value.trim()+'. Konu: '+f.msg.value.trim();var a=document.createElement('a');a.href='https://wa.me/%s?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
 </script>''' % WA
-page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık iletişim: {ADDR}. Telefon {TEL}. Randevu için arayın veya WhatsApp’tan yazın.",
+page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık iletişim: {ADDR}. Telefon {TEL}. Randevu için arayın veya yazın.",
  phead("İletişim", "Randevu için arayın, e-posta gönderin ya da formu doldurup WhatsApp’tan yazın.") +
  f'''<section class="light"><div class="wrap"><div class="icards">
 <a class="svc-card rv" href="tel:{TEL_INTL}"><h2>Telefon</h2><p>{TEL}</p></a><a class="svc-card rv" href="mailto:{MAIL}"><h2>E-posta</h2><p>{MAIL}</p></a>

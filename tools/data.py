@@ -5,7 +5,7 @@ TEL, TEL_INTL, WA = "0551 244 34 35", "+905512443435", "905512443435"
 MAIL = "info@babayigithukuk.com.tr"
 ADDR = "Cevizli Mah. Nursanlar Plaza-3 No: 52, Kartal / İstanbul"
 HOURS = "Hafta içi 09.00 – 18.00"
-DATE = "2026-12-21"
+DATE = "2026-12-23"
 
 # slug, ad, ikon, kart/özet, meta title, bloklar [(h2, p)]
 AREAS = [

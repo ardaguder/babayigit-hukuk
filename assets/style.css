@@ -217,7 +217,7 @@ header.top nav .sub.mega a:hover,header.top nav .sub.mega a:focus-visible{color:
 .lkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .lkg .sg{padding:.4rem 1.6rem 1rem;border-left:1px dashed var(--line)}.lkg .sg:first-child{border-left:0;padding-left:0}
 .lkg .sg b{display:block;min-height:3.2em;line-height:1.6;margin:0 0 .3rem;padding:0;font-size:1.02rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--gold)}
-.lkg .sg a{display:block;padding:.65rem 0;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}.lkg .sg a:hover,.lkg .sg a:focus-visible{color:#8a6a30}
+.lkg .sg a{display:block;padding:.65rem 0;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}.lkg .sg a:hover,.lkg .sg a:focus-visible{color:#8a6a30}
 .lkg+.note{margin-top:2rem}
 @media (max-width:980px){.lkg{grid-template-columns:repeat(2,minmax(0,1fr))}.lkg .sg:nth-child(odd){border-left:0;padding-left:0}.lkg .sg b{min-height:0}}
 @media (max-width:560px){.lkg{grid-template-columns:1fr}.lkg .sg{border-left:0;padding:.4rem 0 1rem}}
@@ -329,3 +329,8 @@ main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-c
 .hbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
 .hbtns a{border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:.5rem .8rem;font-weight:600;font-size:.8rem;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
 .hbtns a:hover,.hbtns a:focus-visible{border-color:var(--gold);background:var(--bg-2)}
+/* Dokunmatik ve tablet */
+@media (max-width:1080px),(pointer:coarse){.f-col a{padding:.45rem 0;margin-bottom:0}.f-tel a,.back,.more,.e404 .ln a{display:inline-block;padding:.35rem 0}}
+@media (max-width:620px){.f-brand p:not(.f-addr) br{display:none}}
+@media (min-width:601px) and (max-width:860px){.abs{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+@media (pointer:coarse) and (min-width:1081px){header.top nav>a,header.top nav .dd>a,header.top nav .dd>.dl{padding-top:.55rem;padding-bottom:.55rem}}
