@@ -28,7 +28,7 @@ LINK_GROUPS = [
  ("Yargı ve Adalet Kurumları", [("T.C. Adalet Bakanlığı", "https://www.adalet.gov.tr"), ("Anayasa Mahkemesi", "https://www.anayasa.gov.tr"), ("Yargıtay Başkanlığı", "https://www.yargitay.gov.tr"), ("Danıştay Başkanlığı", "https://www.danistay.gov.tr"), ("Uyuşmazlık Mahkemesi", "https://www.uyusmazlik.gov.tr"), ("UYAP Vatandaş Portalı", "https://vatandas.uyap.gov.tr")]),
  ("Meslek Örgütleri", [("Türkiye Barolar Birliği", "https://www.barobirlik.org.tr"), ("İstanbul Barosu", "https://www.istanbulbarosu.org.tr")]),
  ("Mevzuat ve Resmî Yayınlar", [("Mevzuat Bilgi Sistemi", "https://www.mevzuat.gov.tr"), ("T.C. Resmî Gazete", "https://www.resmigazete.gov.tr"), ("e-Devlet Kapısı", "https://www.turkiye.gov.tr")]),
- ("Alternatif Çözüm ve Tahkim", [("Sigorta Tahkim Komisyonu", "https://www.sigortatahkim.org"), ("Tüketici Hakem Heyeti Başvurusu", "https://ticaret.gov.tr/tuketici/tuketici-hakem-heyetleri"), ("Arabuluculuk Daire Başkanlığı", "https://adb.adalet.gov.tr"), ("Kişisel Verileri Koruma Kurumu (KVKK)", "https://www.kvkk.gov.tr"), ("Kamu Denetçiliği Kurumu (Ombudsmanlık)", "https://www.ombudsman.gov.tr")]),
+ ("Alternatif Çözüm ve Tahkim", [("Sigorta Tahkim Komisyonu", "https://www.sigortatahkim.org"), ("SBM – Sigorta Bilgi ve Gözetim Merkezi", "https://www.sbm.org.tr"), ("SEDDK – Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu", "https://www.seddk.gov.tr"), ("Tüketici Hakem Heyeti Başvurusu", "https://ticaret.gov.tr/tuketici/tuketici-hakem-heyetleri"), ("Arabuluculuk Daire Başkanlığı", "https://adb.adalet.gov.tr"), ("Kişisel Verileri Koruma Kurumu (KVKK)", "https://www.kvkk.gov.tr"), ("Kamu Denetçiliği Kurumu (Ombudsmanlık)", "https://www.ombudsman.gov.tr")]),
 ]
 SUB = {"calisma": [(n, f"/calisma-alanlari/{x[0]}/") for x in AREAS for n in [x[1]]], "hesaplama": [(n, f"/hesaplamalar/{sl}/") for sl, n, _, _ in CALCS], "baglantilar": []}
 SUBG = {"calisma": [("", SUB["calisma"])], "hesaplama": [("", SUB["hesaplama"])], "baglantilar": LINK_GROUPS}
@@ -282,7 +282,7 @@ _legal("gizlilik", "Gizlilik Politikası", f"{NAME} gizlilik politikası: hangi 
  + _sec("Haklarınız", 'Kişisel verilerinize ilişkin haklarınız ve başvuru yolları <a class="more" href="/kvkk/">KVKK Aydınlatma Metni</a> sayfasında açıklanmıştır.')
  + _sec("Değişiklikler", "Bu politikayı gerektiğinde güncelleyebiliriz. Güncel sürüm her zaman bu sayfada yayımlanır."))
 
-KURUM = {"Adalet Bakanlığı": "adalet", "UYAP": "uyap", "Anayasa": "anayasa", "Yargıtay": "yargitay", "Danıştay": "danistay", "Uyuşmazlık": "uyusmazlik", "Barolar Birliği": "tbb", "İstanbul Barosu": "istbaro", "Mevzuat": "mevzuat", "Resmî Gazete": "resmigazete", "e-Devlet": "edevlet", "Tahkim": "tahkim", "Tüketici": "tuketici", "Arabuluculuk": "arabuluculuk", "KVKK": "kvkk", "Ombudsman": "ombudsman"}
+KURUM = {"Adalet Bakanlığı": "adalet", "UYAP": "uyap", "Anayasa": "anayasa", "Yargıtay": "yargitay", "Danıştay": "danistay", "Uyuşmazlık": "uyusmazlik", "Barolar Birliği": "tbb", "İstanbul Barosu": "istbaro", "Mevzuat": "mevzuat", "Resmî Gazete": "resmigazete", "e-Devlet": "edevlet", "Tahkim": "tahkim", "Tüketici": "tuketici", "Arabuluculuk": "arabuluculuk", "KVKK": "kvkk", "Ombudsman": "ombudsman", "SBM": "sbm", "SEDDK": "seddk"}
 def _klogo(n, u):
     f = next(v for k, v in KURUM.items() if k in n)
     return f'<img alt="" height="40" loading="lazy" src="/assets/kurum/{f}.png" width="40">'
