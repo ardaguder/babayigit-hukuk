@@ -82,8 +82,8 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><button type="button" class="nb" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span></button><nav id="nav" aria-label="Ana menü">{nav}</nav></div></header>
 <main id="icerik">{body}</main>
-<footer><div class="wrap">{"" if path == "/iletisim/" else fcta}<div class="f-top"><div class="f-brand"><a aria-label="{NAME}, anasayfa" class="brand lg" href="/">{emb(108, 96)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a>
-<p>Bireylere ve işletmelere sigorta, ceza, aile, iş ve gayrimenkul<br>hukukunda dava takibi ve hukuki danışmanlık.</p><p class="f-addr"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="18"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</span></p></div>
+<footer><div class="wrap">{"" if path == "/iletisim/" else fcta}<div class="f-top"><div class="f-brand"><a aria-label="{NAME}, anasayfa" class="brand lg" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a>
+<p>Bireylere ve işletmelere sigorta, ceza, aile, iş ve gayrimenkul <br>hukukunda dava takibi ve hukuki danışmanlık.</p><p class="f-addr"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="18"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</span></p></div>
 <div class="f-cols"><div class="f-col"><h4>Hizmetlerimiz</h4>{fa}</div><div class="f-col"><h4>Kurumsal</h4><a href="/cerezler/">Çerez politikamız</a><a href="/gizlilik/">Gizlilik politikamız</a><a href="/sss/">Sıkça Sorulan Sorular</a><a href="/hesaplamalar/">Hesaplamalar</a><a href="/baglantilar/">Bağlantılar</a><a href="/kvkk/">KVKK</a></div><div class="f-col soc">{SOC}</div></div></div>
 <div class="f-bottom"><span><b>© 2026</b> {NAME} - Tüm hakları saklıdır.</span><div class="f-tel"><span>İletişim</span><a href="mailto:{MAIL}">{MAIL}</a></div></div></div></footer>
 <div class="fab"><a aria-label="WhatsApp ile yazın" class="fab-wa" href="https://wa.me/{WA}" rel="noopener" target="_blank" title="WhatsApp">{WA_SVG}</a></div>{script}
@@ -133,12 +133,12 @@ page("/", NAME + " - Sigorta, Ceza, Aile, İş ve Gayrimenkul Hukuku", "Babayiğ
 <p>Dosyanızı dinliyor, seçeneklerinizi açıkça anlatıyor ve süreci baştan sona takip ediyoruz.</p></div></div></div></div>
 <section class="light"><div class="wrap">{head_row("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.", "/calisma-alanlari/", "Tüm hizmetler")}
 <div class="rv">{area_cards()}</div></div></section>
-<section><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcınızı birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
-<div class="hbtns rv">{calc_cards}</div></div></section>
 <section class="alt light"><div class="wrap"><h2 class="rv">Nasıl çalışıyoruz?</h2>{steps_row}</div></section>
 <section class="light"><div class="wrap"><div class="abs rv"><div><h2>Hakkımızda</h2><p>Kartal’daki büromuzda sigorta, ceza, aile, iş, gayrimenkul ve ticaret hukuku alanlarında danışmanlık veriyor ve dava takibi yapıyoruz.</p>
 <ul class="ticks"><li>Anlaşılır dil, açık bilgilendirme</li><li>Ücret ve süreç baştan yazılı</li><li>Bilgileriniz avukatlık sırrı kapsamında</li></ul>
 <a class="more" href="/hakkimizda/">Bizi tanıyın →</a></div>{ABS_FIG}</div></div></section>
+<section><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcınızı birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
+<div class="hbtns rv">{calc_cards}</div></div></section>
 <section><div class="wrap">{head_row("Blog ve Makaleler", "Sık karşılaşılan hukuki konularda makaleler.", "/blog/", "Tüm yazılar")}</div>{marquee()}</section>
 ''', script=RV_JS, active="anasayfa")
 
