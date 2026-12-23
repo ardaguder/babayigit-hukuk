@@ -1,7 +1,7 @@
 # Hesaplama araçları. Oran/tutar değişince: TAVAN, faiz dönemleri (ORAN) ve harç sabitleri güncellenir.
 def _n(name, label, hint="", req=True, step="0.01", val=""):
     h = f'<span class="hint">{hint}</span>' if hint else ""
-    kind = 'type="text" data-tl autocomplete="off"' if name in ("brut", "tavan", "ana", "deger") else f'type="number" min="0" step="{step}"'
+    kind = 'type="text" data-tl autocomplete="off"' if name in ("brut", "tavan", "ana", "deger", "rayic", "km") else f'type="number" min="0" step="{step}"'
     return f'<label>{label}<input {kind} name="{name}" inputmode="decimal"{" required" if req else ""}{f" value={val!r}" if val else ""}>{h}</label>'
 def _d(name, label, req=True):
     return f'<label>{label}<input type="date" name="{name}"{" required" if req else ""}></label>'
@@ -9,6 +9,14 @@ def _s(name, label, opts):
     return f'<label>{label}<select name="{name}">' + "".join(f'<option value="{v}">{t}</option>' for v, t in opts) + '</select></label>'
 _brut = _n("brut", "Aylık brüt ücret (TL)")
 def _g(*f): return "".join(f'<div class="g2">{"".join(f[i:i+2])}</div>' for i in range(0, len(f), 2))
+
+# Parça yüzdeleri (değişen, boyalı, lokal boyalı): koptay.av.tr hesaplayıcısındaki değerler, resmî tablo değildir.
+PARCA = [("sase", "Şasi / podye / direk", "12", "7.5", "4.5"), ("tavan", "Tavan", "11", "6.5", "3.5"), ("kaput", "Motor kaputu", "6.5", "3.8", "2"),
+ ("bagaj", "Bagaj kapağı", "5", "2.8", "1.5")] + [(k, ad, *o) for o, l in (
+ (("5", "2.8", "1.5"), [("arka_sag", "Sağ arka çamurluk"), ("arka_sol", "Sol arka çamurluk")]),
+ (("3.6", "2", "1.1"), [("kapi_on_sag", "Sağ ön kapı"), ("kapi_on_sol", "Sol ön kapı"), ("kapi_arka_sag", "Sağ arka kapı"), ("kapi_arka_sol", "Sol arka kapı")]),
+ (("3.4", "1.9", "1"), [("on_sag", "Sağ ön çamurluk"), ("on_sol", "Sol ön çamurluk")]),
+ (("0.8", "0.4", "0.2"), [("tampon_on", "Ön tampon"), ("tampon_arka", "Arka tampon")])) for k, ad in l]
 
 # slug, ad, ikon, kısa açıklama, yöntem, alanlar, not
 CALC = [
@@ -44,6 +52,14 @@ CALC = [
   "Konusu para olan davalarda karar ve ilam harcı dava değerinin binde 68,31’idir; bunun dörtte biri dava açılırken peşin ödenir (492 sayılı Harçlar Kanunu). Başvurma harcı 2026 yılında asliye mahkemelerinde 732,00 TL, sulh hukuk mahkemelerinde 335,20 TL’dir.",
   _g(_n("deger", "Dava değeri (TL)"), _s("mah", "Mahkeme", [("732", "Asliye, iş, aile, tüketici, ticaret"), ("335.2", "Sulh hukuk")])),
   "Gider avansı, vekâlet harcı ve vekâlet ücreti dahil değildir. Harçtan muafiyet hâlleri olabilir. Tutarlar her yıl değişir."),
+ ("arac-deger-kaybi", "Araç değer kaybı", "i-sigorta", "Kaza sonrası aracınızın tahmini değer kaybını hesaplayın.",
+  "Her hasarlı parça için rayiç değer, parçanın ve işlemin yüzde katsayısıyla çarpılır; toplam, kilometre katsayısıyla çarpılır. Kilometre katsayısı: 0–14.999 km 0,90; 15.000–29.999 km 0,80; 30.000–44.999 km 0,60; 45.000–59.999 km 0,40; 60.000–74.999 km 0,30; 75.000–149.999 km 0,20; 150.000 km ve üzeri 0,10.",
+  _g(_n("rayic", "Aracın rayiç değeri (TL)"), _n("km", "Kaza tarihindeki kilometre"),
+     _s("gecmis", "Kaza öncesi hasar durumu", [("1", "Hasarsız"), ("0.75", "Küçük hasar veya boya geçmişi"), ("0.35", "Değişen parça veya ağır hasar geçmişi")]),
+     _s("kusur", "Sizin kusur oranınız", [(v, f"%{v}") for v in (0, 25, 50, 75)]))
+  + '<p class="note">Hasarlı parçaları ve yapılan işlemi ekspertiz raporunuza göre seçin.</p>'
+  + _g(*[_s("p_" + k, ad, [("0", "İşlem yok"), (d, "Değişen"), (b, "Boyalı"), (l, "Lokal boyalı")]) for k, ad, d, b, l in PARCA]),
+  "Sonuç tahminidir ve rayiç değerin %35’i ile sınırlıdır; sigorta şirketi, eksper veya mahkeme farklı bir tutar belirleyebilir."),
 ]
 
 def tool(c):
@@ -76,6 +92,11 @@ var C={
  if(!oz&&v.bas<ORAN[0][0])return'Kanuni faiz hesabı 01.01.2006 ve sonrası içindir.';
  (oz?[[v.bas,+v.oran]]:ORAN).forEach(function(o,i,l){var x=Math.max(a,Date.parse(o[0])),y=Math.min(b,l[i+1]?Date.parse(l[i+1][0]):b);if(y>x){var g=Math.round((y-x)/GUN),t=ana*o[1]/100*g/365;top+=t;rows.push(['%'+o[1]+' ('+g+' gün)',tl(t)])}});
  return[rows.concat([['Toplam faiz',tl(top)],['Ana para + faiz',tl(ana+top)]]),'']},
+'arac-deger-kaybi':function(v){var km=+v.km,r=+v.rayic,k=[[15e3,.9],[3e4,.8],[45e3,.6],[6e4,.4],[75e3,.3],[15e4,.2],[1/0,.1]].filter(function(x){return km<x[0]})[0][1],rows=[],top=0,s=function(n){return n.toLocaleString('tr-TR',{minimumFractionDigits:2})};
+ Object.keys(v).forEach(function(n){var o=+v[n];if(n.indexOf('p_')||!o)return;var t=r*o/100;top+=t;var e=f.elements[n];rows.push([e.parentNode.firstChild.textContent+' – '+e.options[e.selectedIndex].text+' (%'+o.toLocaleString('tr-TR')+')',tl(t)])});
+ if(!top)return'En az bir parça için yapılan işlemi seçin.';
+ var son=Math.min(top*k*v.gecmis,r*.35)*(1-v.kusur/100);
+ return[rows.concat([['Parça toplamı',tl(top)],['Kilometre katsayısı',s(k)],['Geçmiş hasar katsayısı',s(+v.gecmis)],['Karşı tarafın kusur oranı','%'+(100-v.kusur)],['Tahmini değer kaybı',tl(son)]]),'']},
 'dava-harci':function(v){var d=+v.deger,bv=+v.mah,karar=Math.max(d*0.06831,732),pesin=d*0.06831/4;
  return[[['Başvurma harcı',tl(bv)],['Peşin nispi harç (1/4)',tl(pesin)],['Toplam nispi karar harcı',tl(karar)],['Karar sonunda kalan harç',tl(karar-pesin)],['Dava açarken ödenecek harç',tl(bv+pesin)]],'']}};
 // tutarlar yazılırken 1.234.567,89 biçiminde ayrılır

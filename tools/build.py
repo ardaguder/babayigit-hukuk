@@ -137,7 +137,7 @@ page("/", NAME + " - Sigorta, Ceza, Aile, İş ve Gayrimenkul Hukuku", "Babayiğ
 <p>İlk görüşmede olayı sizden dinliyor, belgelerinizi inceliyor ve izlenebilecek hukuki yolları olası riskleriyle birlikte sade bir dille anlatıyoruz. Atılacak adımları, süreleri ve ücret çerçevesini baştan yazılı olarak netleştiriyoruz.</p>
 <p>Süreç boyunca her gelişmeyi sizinle paylaşıyoruz. Bize aktardığınız bilgi ve belgeler avukatlık sırrı kapsamında korunur.</p>
 <a class="more" href="/hakkimizda/">Bizi tanıyın →</a></div>{ABS_FIG}</div></div></section>
-<section class="alt light"><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcınızı birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
+<section class="alt light"><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz, dava harcı ve araç değer kaybını birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
 <div class="hbtns rv">{calc_cards}</div></div></section>
 <section><div class="wrap">{head_row("Blog ve Makaleler", "Sık karşılaşılan hukuki konularda makaleler.", "/blog/", "Tüm yazılar")}</div>{marquee()}</section>
 ''', script=RV_JS, active="anasayfa")
@@ -245,8 +245,8 @@ page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık 
 
 # Hesaplamalar
 page("/hesaplamalar/", "Hesaplamalar: Tazminat, Alacak, Faiz ve Harç | " + NAME,
- "Kıdem ve ihbar tazminatı, fazla mesai, yıllık izin, hafta ve genel tatil ücreti, yasal faiz ve dava harcı hesaplama araçları.",
- phead("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcı için hesaplama araçları.") +
+ "Kıdem ve ihbar tazminatı, fazla mesai, yıllık izin, hafta ve genel tatil ücreti, yasal faiz, dava harcı ve araç değer kaybı hesaplama araçları.",
+ phead("Hesaplamalar", "İşçilik alacakları, faiz, dava harcı ve araç değer kaybı için hesaplama araçları.") +
  '<section class="light"><div class="wrap"><div class="cards c3">' + "".join(f'<a class="card" href="/hesaplamalar/{sl}/"><img class="cimg" alt="" height="600" loading="lazy" src="/assets/hesaplama/{sl}.jpg" width="1200"><div class="cb"><h3>{n}</h3><p>{d}</p><span class="go">Aracı aç →</span></div></a>' for sl, n, ic, d in CALCS) + '</div></div></section>',
  active="hesaplama", trail=[("Anasayfa", "/"), ("Hesaplamalar", "/hesaplamalar/")])
 for c in CALC:
