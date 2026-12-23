@@ -97,7 +97,7 @@ def img(d, w=1920, h=1080):
     return ico(d["icon"], "cimg", alt)
 def chips(skip=None): return '<ul class="chips">' + "".join(f'<li><a href="/blog/{d["slug"]}/">{d["name"]} Avukat</a></li>' for d in DISTRICTS if d["slug"] != skip) + "</ul>"
 
-PORTRAIT = '<img alt="Av. Fatma Babayiğit" height="800" loading="lazy" src="/assets/team/fatma-babayigit.jpg" width="600">' if (ROOT / "assets" / "team" / "fatma-babayigit.jpg").exists() else '<div aria-hidden="true" class="mono">FB</div>'
+PORTRAIT = '<img alt="Av. Fatma Babayiğit" height="800" loading="lazy" src="/assets/team/fatma-babayigit.jpg" width="600">' if (ROOT / "assets" / "team" / "fatma-babayigit.jpg").exists() else '<svg aria-hidden="true" class="anon" viewBox="0 0 300 400"><circle cx="150" cy="150" r="62"/><path d="M40 400c0-85 49-145 110-145s110 60 110 145z"/></svg>'
 ABS_FIG = '<figure class="absf"><div class="portrait">' + PORTRAIT + '</div><figcaption><b>Av. Fatma Babayiğit</b><span>Kurucu Avukat</span></figcaption></figure>'
 aimg = lambda s, n, lz="lazy": f'<img class="cimg" src="/assets/areas/{s}.jpg" width="1600" height="800" alt="{esc(n)}" loading="{lz}">'
 def area_cards(): return '<div class="cards c3">' + "".join(f'<a class="card" href="/calisma-alanlari/{s}/">{aimg(s, n)}<div class="cb"><h3>{n}</h3><p>{esc(k)}</p><span class="go">Detaylar →</span></div></a>' for s, n, i, k, *_ in AREAS) + "</div>"
@@ -172,13 +172,12 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
 page("/iletisim/", "İletişim | " + NAME, f"Babayiğit Hukuk ve Danışmanlık iletişim: {ADDR}. Telefon {TEL}. Randevu için arayın veya WhatsApp’tan yazın.",
  f'''<section class="alt"><div class="wrap"><div class="chead"><h1 class="h2">İletişim</h1>
 <p class="lead">Formu doldurun, mesajınız WhatsApp üzerinden bize iletilsin ve size en kısa sürede dönüş yapalım.</p></div><div class="contact"><div class="info"><dl><div><dt>Telefon</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
-<div><dt>Çalışma saatleri</dt><dd>{HOURS}</dd></div><div><dt>Adres</dt><dd>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</dd></div></dl>
-<iframe class="map" width="100%" height="340" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3250.7020780946523!2d29.17479621185054!3d40.91258937124438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac5007ba2e967%3A0xeb783ee8cc6e5874!2sNursanlar%20Plaza%203!5e1!3m2!1str!2str!4v1797895257526!5m2!1str!2str"></iframe></div>
+<div><dt>Çalışma saatleri</dt><dd>{HOURS}</dd></div><div><dt>Adres</dt><dd>Cevizli Mah. Nursanlar Plaza-3<br>No: 52, Kartal / İstanbul</dd></div></dl></div>
 <form class="wa" id="f"><label>Adınız soyadınız<input autocomplete="name" name="ad" required></label>
 <label>Hukuki konu<input name="konu" placeholder="Örneğin: kira, boşanma, iş kazası" required></label>
 <label class="grow">Konunuz<textarea name="msg" required></textarea></label>
 <label class="chk"><input name="onay" required type="checkbox"><span>Yazdığım bilgilerin WhatsApp üzerinden iletilmesini ve işlenmesini kabul ediyorum.</span></label>
-<button class="btn fill" type="submit">WhatsApp’ta devam et <span aria-hidden="true">→</span></button></form></div></div></section>''',
+<button class="btn fill" type="submit">WhatsApp’ta devam et <span aria-hidden="true">→</span></button></form></div></div></section><div class="mapw"><iframe class="map" width="100%" height="450" title="Babayiğit Hukuk ve Danışmanlık konumu" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3250.7020780946523!2d29.17479621185054!3d40.91258937124438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac5007ba2e967%3A0xeb783ee8cc6e5874!2sNursanlar%20Plaza%203!5e0!3m2!1str!2str!4v1797895257526!5m2!1str!2str"></iframe></div>''',
  active="iletisim", trail=[("Anasayfa", "/"), ("İletişim", "/iletisim/")], script=FORM_JS,
  schema=[{"@context": "https://schema.org", "@type": "ContactPage", "url": SITE + "/iletisim/", "mainEntity": {"@id": SITE + "/#firma"}}])
 

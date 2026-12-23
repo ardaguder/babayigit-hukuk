@@ -115,7 +115,7 @@ footer{background:var(--navy);color:var(--on-navy-muted);font-size:.95rem}
 .mi h3{font-size:1.6rem;margin-bottom:.3rem}.mi .role{color:var(--gold);font-weight:600;margin:0 0 1rem}
 .mi .btns{margin-top:1.5rem}
 @media (max-width:700px){.member{grid-template-columns:1fr;gap:1.5rem}.portrait{max-width:300px}}
-.map{display:block;width:100%;height:340px;border:1px solid var(--line);margin-top:1.8rem}
+.mapw{padding:.9rem}.map{display:block;width:100%;height:450px;border:0;filter:grayscale(1)}
 form.wa{grid-template-rows:auto auto 1fr auto auto}form.wa .grow{display:flex;flex-direction:column}form.wa .grow textarea{flex:1;min-height:150px}
 @media (max-width:860px){form.wa{grid-template-rows:none}}
 .info>p:last-child{margin-bottom:0}
@@ -201,7 +201,7 @@ h2.lk{font-size:1.25rem;margin:2.2rem 0 .8rem}h2.lk:first-child{margin-top:0}
 .lks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .lks li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 0;border-bottom:1px solid var(--line)}
 .lks a{font-weight:600;text-decoration:none}.lks a:hover{color:var(--gold)}.lks span{color:var(--muted);font-size:.9rem}
-.f-brand .f-addr{display:flex;gap:.7rem;align-items:center;margin-top:.8rem}.f-addr svg{flex:none;color:var(--gold)}
+.f-brand .f-addr{display:flex;gap:.7rem;align-items:center;margin-top:2rem}.f-addr svg{flex:none;color:var(--gold)}
 @media (min-width:1081px){
 header.top .dd{position:static}
 header.top .dd .sub.mega{left:0;right:0;top:100%;min-width:0;padding:0 max(1.25rem,calc((100% - 1120px)/2));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-count:auto}
@@ -241,3 +241,6 @@ main form.wa{border-color:var(--line);box-shadow:0 10px 30px rgba(16,24,38,.08)}
 main form.wa input:not([type=checkbox]),main form.wa textarea{background:#fff;border-color:#c4c9d2}
 main form.wf input[type=date]{color-scheme:light}
 main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-color:var(--gold-soft)}
+.portrait,.card,.mcard,.art>.cimg{border-radius:18px}
+.card,.mcard{overflow:hidden}
+.portrait .anon{display:block;width:100%;height:100%;background:#dfe2e8;fill:#b9bfca}
