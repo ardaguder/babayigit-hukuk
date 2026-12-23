@@ -62,6 +62,8 @@ CALC = [
   "Sonuç tahminidir ve rayiç değerin %35’i ile sınırlıdır; sigorta şirketi, eksper veya mahkeme farklı bir tutar belirleyebilir."),
 ]
 
+CALC.insert(0, CALC.pop(next(i for i, c in enumerate(CALC) if c[0] == "arac-deger-kaybi")))
+
 def tool(c):
     slug, n, _, _, yontem, alan, not_ = c
     return (f'<div class="tool"><p class="lead">{yontem}</p><form class="wa wf" data-calc="{slug}">{alan}<button class="btn fill" type="submit">Hesapla</button></form>'
