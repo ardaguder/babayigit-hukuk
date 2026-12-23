@@ -72,7 +72,7 @@ def page(path, title, desc, body, active="", trail=None, schema=None, script="",
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Marcellus&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,500;1,500&amp;family=Inter:wght@300&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v={CSSV}">{"".join(ld(s) for s in sch)}</head><body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap"><a aria-label="{NAME}, anasayfa" class="brand" href="/">{emb(65, 58)}<span class="bt"><b>BABAYİĞİT</b><small>HUKUK VE DANIŞMANLIK</small></span></a><button type="button" class="nb" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span></button><nav id="nav" aria-label="Ana menü">{nav}</nav></div></header>
@@ -118,16 +118,18 @@ def sidebox(title, links):
 def head_row(h, lead, url, more):
     return f'<div class="shead rv"><div><h2>{h}</h2><p class="lead">{lead}</p></div><a class="more" href="{url}">{more} →</a></div>'
 STEPS = [("Ön görüşme", "Durumunuzu dinler, olası hukuki yolları ve riskleri açıkça anlatırız."), ("Yol haritası", "İzlenecek adımları, süreyi ve ücret çerçevesini yazılı olarak netleştiririz."), ("Takip ve bilgilendirme", "Dosyanızdaki her gelişmeyi düzenli olarak sizinle paylaşırız.")]
+calc_cards = "".join(f'<a href="/hesaplamalar/{sl}/">{n}</a>' for sl, n, _, _ in CALCS)
 steps_row = '<ol class="srow">' + "".join(f'<li class="rv"><h3>{h}</h3><p>{b}</p></li>' for h, b in STEPS) + '</ol>'
 
 page("/", "Kartal ve Pendik Avukat | " + NAME, "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da sigorta, ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
- f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınızı bilen, sizi dinleyen bir hukuk ofisi.</h1>
-<p>Babayiğit Hukuk ve Danışmanlık; dava takibinden sözleşme danışmanlığına kadar her aşamada açık, ölçülü ve sonuç odaklı hukuki destek sunar.</p>
-<div class="btns"><a class="btn fill" href="/iletisim/">Randevu talep edin</a></div></div></div></div>
+ f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Hakkınız için<br><em>doğru adım.</em></h1>
+<p>Dosyanızı dinliyor, seçeneklerinizi açıkça anlatıyor ve süreci baştan sona takip ediyoruz.</p></div></div></div></div>
 <section class="light"><div class="wrap">{head_row("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.", "/calisma-alanlari/", "Tüm hizmetler")}
 <div class="rv">{area_cards()}</div></div></section>
-<section><div class="wrap"><h2 class="rv">Nasıl çalışıyoruz?</h2>{steps_row}</div></section>
-<section class="alt light"><div class="wrap"><div class="abs rv"><div><h2>Hakkımızda</h2><p>Kartal’daki büromuzda sigorta, ceza, aile, iş, gayrimenkul ve ticaret hukuku alanlarında danışmanlık veriyor ve dava takibi yapıyoruz.</p>
+<section><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcınızı birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
+<div class="hbtns rv">{calc_cards}</div></div></section>
+<section class="alt light"><div class="wrap"><h2 class="rv">Nasıl çalışıyoruz?</h2>{steps_row}</div></section>
+<section class="light"><div class="wrap"><div class="abs rv"><div><h2>Hakkımızda</h2><p>Kartal’daki büromuzda sigorta, ceza, aile, iş, gayrimenkul ve ticaret hukuku alanlarında danışmanlık veriyor ve dava takibi yapıyoruz.</p>
 <ul class="ticks"><li>Anlaşılır dil, açık bilgilendirme</li><li>Ücret ve süreç baştan yazılı</li><li>Bilgileriniz avukatlık sırrı kapsamında</li></ul>
 <a class="more" href="/hakkimizda/">Bizi tanıyın →</a></div>{ABS_FIG}</div></div></section>
 <section><div class="wrap">{head_row("Blog ve Makaleler", "Sık karşılaşılan hukuki konularda makaleler.", "/blog/", "Tüm yazılar")}</div>{marquee()}</section>

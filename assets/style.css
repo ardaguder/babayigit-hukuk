@@ -321,3 +321,11 @@ main>:not(.hero,.page-head,.e404) .btn.fill{background:var(--gold-soft);border-c
 .art-body h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
 .light.ilce{background:#edeae3}.ilce .card{background:#fff}
 .calc-img{display:block;width:100%;max-width:760px;height:auto;border-radius:18px;margin:0 0 1.6rem}.card>img.cimg{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+/* Anasayfa girişi */
+.hero .txt{gap:0}
+.hero h1{font:500 clamp(2.3rem,4.8vw,3.7rem)/1.15 'Playfair Display',serif;max-width:none}
+.hero h1 em{color:var(--gold-soft)}
+.hero p{font:300 1.06rem/1.75 Inter,sans-serif;max-width:480px;margin-top:1.6rem}
+.hbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.hbtns a{border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:.5rem .8rem;font-weight:600;font-size:.8rem;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.hbtns a:hover,.hbtns a:focus-visible{border-color:var(--gold);background:var(--bg-2)}
