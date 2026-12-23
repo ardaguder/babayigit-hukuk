@@ -131,14 +131,14 @@ steps_row = '<ol class="srow">' + "".join(f'<li class="rv"><h3>{h}</h3><p>{b}</p
 page("/", NAME + " - Sigorta, Ceza, Aile, İş ve Gayrimenkul Hukuku", "Babayiğit Hukuk ve Danışmanlık: Pendik ve Kartal’da sigorta, ceza, aile, iş ve gayrimenkul hukuku alanlarında hukuki danışmanlık ve dava takibi.",
  f'''<div class="hero"><div class="wrap"><div class="txt"><h1>Kartal’da<br><em>hukuki danışmanlık.</em></h1>
 <p>Bireyler ve işletmeler için danışmanlık ve dava takibi.</p></div></div></div></div>
-<section class="light"><div class="wrap">{head_row("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.", "/calisma-alanlari/", "Tüm hizmetler")}
+<section class="light white"><div class="wrap">{head_row("Hizmetlerimiz", "Bireylere ve işletmelere, uyuşmazlık çıkmadan önce ve çıktıktan sonra yanlarında olacak bir hukuki ortak.", "/calisma-alanlari/", "Tüm hizmetler")}
 <div class="rv">{area_cards()}</div></div></section>
 <section class="alt light"><div class="wrap"><h2 class="rv">Nasıl çalışıyoruz?</h2>{steps_row}</div></section>
-<section class="light"><div class="wrap"><div class="abs rv"><div><h2>Hakkımızda</h2><p>Kartal’daki büromuzda bireylere ve işletmelere sigorta, ceza, aile, iş, gayrimenkul, miras ve ticaret hukuku alanlarında danışmanlık veriyor, dava takibi yapıyoruz. Uyuşmazlık çıkmadan önce sözleşme ve belgelerinizi inceliyor, çıktıktan sonra dava ve takip süreçlerini yürütüyoruz.</p>
+<section class="light white"><div class="wrap"><div class="abs rv"><div><h2>Hakkımızda</h2><p>Kartal’daki büromuzda bireylere ve işletmelere sigorta, ceza, aile, iş, gayrimenkul, miras ve ticaret hukuku alanlarında danışmanlık veriyor, dava takibi yapıyoruz. Uyuşmazlık çıkmadan önce sözleşme ve belgelerinizi inceliyor, çıktıktan sonra dava ve takip süreçlerini yürütüyoruz.</p>
 <p>İlk görüşmede olayı sizden dinliyor, belgelerinizi inceliyor ve izlenebilecek hukuki yolları olası riskleriyle birlikte sade bir dille anlatıyoruz. Atılacak adımları, süreleri ve ücret çerçevesini baştan yazılı olarak netleştiriyoruz.</p>
 <p>Süreç boyunca her gelişmeyi sizinle paylaşıyoruz. Bize aktardığınız bilgi ve belgeler avukatlık sırrı kapsamında korunur.</p>
 <a class="more" href="/hakkimizda/">Bizi tanıyın →</a></div>{ABS_FIG}</div></div></section>
-<section><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcınızı birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
+<section class="alt light"><div class="wrap">{head_row("Hesaplamalar", "İşçilik alacakları, faiz ve dava harcınızı birkaç adımda hesaplayın.", "/hesaplamalar/", "Tüm araçlar")}
 <div class="hbtns rv">{calc_cards}</div></div></section>
 <section><div class="wrap">{head_row("Blog ve Makaleler", "Sık karşılaşılan hukuki konularda makaleler.", "/blog/", "Tüm yazılar")}</div>{marquee()}</section>
 ''', script=RV_JS, active="anasayfa")

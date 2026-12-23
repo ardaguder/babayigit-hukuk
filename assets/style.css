@@ -379,3 +379,4 @@ header.top nav .sub.mega a{font-size:.88rem;font-weight:400;letter-spacing:0;tex
 .lkg .sg a{font-size:.88rem;font-weight:400;letter-spacing:0;text-transform:none;padding:.5rem 0}
 .lkg .sg a{display:flex;align-items:center;gap:.7rem}
 .lkg .sg a img{flex:none;width:40px;height:40px;object-fit:contain}
+main>section.light.white{background:#fff}
