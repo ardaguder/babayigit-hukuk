@@ -123,7 +123,7 @@ def sidebox(title, links):
     return f'<nav class="svc-other" aria-label="{title}"><h2>{title}</h2>' + "".join(f'<a href="{u}">{n}<span aria-hidden="true">→</span></a>' for n, u in links) + '</nav>'
 def head_row(h, lead, url, more):
     return f'<div class="shead rv"><div><h2>{h}</h2><p class="lead">{lead}</p></div><a class="more" href="{url}">{more} →</a></div>'
-STEPS = [("Ön görüşme", "Durumunuzu dinler, olası hukuki yolları ve riskleri açıkça anlatırız."), ("Yol haritası", "İzlenecek adımları, süreyi ve ücret çerçevesini yazılı olarak netleştiririz."), ("Takip ve bilgilendirme", "Dosyanızdaki her gelişmeyi düzenli olarak sizinle paylaşırız.")]
+STEPS = [("Ön görüşme", "Talebinizi dinler, olası hukuki yolları ve riskleri açıkça anlatırız."), ("Yol haritası", "İzlenecek adımları, süreyi ve ücret çerçevesini yazılı olarak netleştiririz."), ("Takip ve bilgilendirme", "Dosyanızdaki her gelişmeyi düzenli olarak sizinle paylaşırız.")]
 calc_cards = "".join(f'<a href="/hesaplamalar/{sl}/">{n}</a>' for sl, n, _, _ in CALCS)
 steps_row = '<ol class="srow">' + "".join(f'<li class="rv"><h3>{h}</h3><p>{b}</p></li>' for h, b in STEPS) + '</ol>'
 
